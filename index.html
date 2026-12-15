@@ -3,593 +3,937 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Manuel Leva — Ayuda a empresas en C#/.NET y SQL Server: programas a medida, mejoras y nuevas funcionalidades, corrección de errores y soporte. Además, RegantesPyme, AgendaPyme (agenda personal y de empresa con avisos a tu medida) y asistentes IA sobre tus datos.">
-<link rel="icon" href="data:,">
-<title>Manuel Leva · Programas a medida, mejoras y corrección de errores en C# y SQL Server</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Manuel Antonio Leva Jumilla, programador sénior .NET en Murcia. Automatizo las tareas que quitan horas a tu empresa —informes, avisos de impagos, stock y pedidos— sin cambiar tu programa actual. Auditoría gratuita de 30 minutos.">
+<meta property="og:title" content="Automatizo las tareas que te quitan horas · Manuel Leva">
+<meta property="og:description" content="Informes, avisos de impagos, stock y pedidos en automático, sobre tu programa actual. Auditoría gratuita de tareas repetitivas de 30 minutos, sin compromiso.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23062e2b'/%3E%3Cpath d='M18 44V20l14 16 14-16v24' fill='none' stroke='%23f2a81d' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Automatizo las tareas que te quitan horas · Manuel Leva, .NET y SQL Server en Murcia</title>
 <style>
 :root{
-  --bg:#f4f7f5; --surface:#ffffff; --surface2:#eaf1ee;
-  --ink:#10201d; --muted:#4c605a; --line:#d7e2dc;
-  --deep:#0b3b39; --deep2:#082c2a; --aqua:#0e7c86; --aqua-soft:#dff2f2;
-  --amber:#e39a2d; --amber-soft:#fdf0da; --green:#2e8b57; --green-soft:#e2f2e7;
-  --on-deep:#eef7f4; --on-deep-muted:#a9c8c0;
-  --shadow:0 18px 44px rgba(8,44,42,.14);
-  --radius:18px;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0a1a18; --surface:#10241f; --surface2:#16302a;
-    --ink:#e9f3ef; --muted:#a7beb5; --line:#24443c;
-    --deep:#0e4a46; --deep2:#0a3532; --aqua:#3ec6cf; --aqua-soft:#123a3d;
-    --amber:#f0b04a; --amber-soft:#3a2d12; --green:#5cc98a; --green-soft:#14301f;
-    --on-deep:#eef7f4; --on-deep-muted:#a9c8c0;
-    --shadow:0 18px 44px rgba(0,0,0,.45);
-  }
+  --bg:#f5f8f6; --surface:#ffffff; --surface2:#e9f2ee;
+  --ink:#0d201c; --muted:#465e57; --line:#d5e2db;
+  --deep:#062e2b; --deep2:#0a423d; --teal:#0b7285; --teal-soft:#dff2f2;
+  --amber:#f2a81d; --amber-dark:#9a6200; --amber-soft:#fdf0d7;
+  --green:#1f7a4d; --green-soft:#e0f2e6; --coral:#d95d39;
+  --on-deep:#f2f8f5; --on-deep-muted:#b7d2c9;
+  --shadow:0 20px 48px rgba(6,46,43,.16);
+  --shadow-sm:0 8px 24px rgba(6,46,43,.10);
+  --radius:20px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em;font-weight:850}
 p{margin:0}
 a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.mono{font-family:"JetBrains Mono",monospace}
-
-/* ---------- Nav ---------- */
-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:18px;padding:12px 20px;max-width:1140px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem}
-.brand .drop{width:34px;height:34px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:none}
-.brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
-.nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:10px;color:var(--muted)}
-.nav-links a:hover{color:var(--ink);background:var(--surface2)}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px;border:1px solid transparent;cursor:pointer;font-size:.98rem;font-family:inherit;min-height:46px}
-.btn-primary{background:var(--amber);color:#241703}
-.btn-primary:hover{filter:brightness(1.06)}
+img,svg{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#231600;
+  padding:10px 16px;font-weight:700;z-index:200;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--amber)}
+.section{padding:84px 0}
+.section-head{max-width:760px;margin-bottom:42px}
+.section-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:12px 0 14px}
+.section-head p{color:var(--muted);font-size:1.08rem}
+.lead{font-size:1.14rem}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 26px;border-radius:999px;font-weight:800;font-size:1.02rem;
+  text-decoration:none;border:2px solid transparent;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-amber{background:var(--amber);color:#231600;box-shadow:0 12px 28px rgba(242,168,29,.38)}
+.btn-amber:hover{background:#ffb733}
+.btn-ghost{background:transparent;color:var(--on-deep);border-color:rgba(242,248,245,.45)}
+.btn-ghost:hover{border-color:var(--on-deep);background:rgba(255,255,255,.08)}
 .btn-deep{background:var(--deep);color:var(--on-deep)}
-.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{background:var(--surface2)}
-.nav-cta{margin-left:8px;padding:10px 16px}
-@media(max-width:820px){.nav-links{display:none}.nav-cta{margin-left:auto;white-space:nowrap;padding:10px 14px}.brand small{display:none}.brand{font-size:.98rem}}
+.btn-deep:hover{background:var(--deep2)}
+.btn-outline{background:var(--surface);color:var(--deep);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--line);font-size:.88rem;font-weight:650}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:.76rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber-dark)}
+.tag-teal{background:var(--teal-soft);color:#075a68}
+.tag-green{background:var(--green-soft);color:var(--green)}
+
+/* ---------- Navegación ---------- */
+nav{position:sticky;top:0;z-index:100;background:rgba(245,248,246,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:22px;padding:12px 20px;max-width:1160px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.brand-mark{width:40px;height:40px;border-radius:11px;background:var(--deep);display:grid;place-items:center;flex:none}
+.brand-name{font-weight:850;font-size:1.06rem;line-height:1.1}
+.brand-sub{display:block;font-size:.68rem;font-weight:750;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-weight:650;font-size:.96rem;padding:8px 12px;border-radius:999px;color:var(--muted)}
+.nav-links a:hover{color:var(--deep);background:var(--surface2)}
+.nav-cta{flex:none;padding:11px 20px;font-size:.96rem}
+@media (max-width:900px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+@media (max-width:460px){.brand-sub{display:none}.nav-cta{padding:10px 15px;font-size:.9rem}}
 
 /* ---------- Hero ---------- */
-.hero{background:radial-gradient(900px 480px at 85% -10%,color-mix(in srgb,var(--aqua) 34%,transparent),transparent 60%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 78%);color:var(--on-deep);overflow:hidden}
-.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:64px 20px 70px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:600}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#7ee2a8}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:800;margin:20px 0 16px}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero .lead{font-size:1.13rem;color:var(--on-deep-muted);max-width:34rem}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}
-.hero .btn-ghost{border-color:rgba(255,255,255,.35);color:var(--on-deep)}
-.hero .btn-ghost:hover{background:rgba(255,255,255,.08)}
-.hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem;font-weight:600;color:var(--on-deep-muted)}
-.hero-points span::before{content:"✓ ";color:#7ee2a8;font-weight:800}
+.hero{position:relative;overflow:hidden;color:var(--on-deep);
+  background:
+    radial-gradient(760px 420px at 88% -10%,rgba(242,168,29,.34),transparent 62%),
+    radial-gradient(820px 520px at -12% 112%,rgba(11,114,133,.55),transparent 60%),
+    linear-gradient(145deg,#041f1d 0%,var(--deep) 46%,#0a4a44 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 88%);
+          mask-image:linear-gradient(180deg,#000 0%,transparent 88%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;
+  align-items:center;padding:76px 20px 84px;max-width:1160px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+  background:rgba(242,168,29,.16);border:1px solid rgba(242,168,29,.55);
+  color:#ffd98a;font-weight:750;font-size:.92rem}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 0 0 rgba(242,168,29,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(242,168,29,0)}100%{box-shadow:0 0 0 0 rgba(242,168,29,0)}}
+.hero h1{font-size:clamp(2.45rem,5.6vw,4.15rem);margin:22px 0 20px}
+.hero h1 .hl{color:var(--amber);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;
+  background:rgba(242,168,29,.35);border-radius:3px;z-index:-1}
+.hero-sub{font-size:1.16rem;color:var(--on-deep-muted);max-width:34em}
+.hero-sub strong{color:var(--on-deep)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px}
+.hero-trust{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--on-deep-muted);
+  font-size:.95rem;font-weight:600;list-style:none;margin:0;padding:0}
+.hero-trust li{display:flex;gap:8px;align-items:center}
+.hero-trust svg{flex:none}
 
-/* dashboard mock */
-.mock{background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:18px;position:relative}
-.mock-head{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:700;font-size:.92rem}
-.mock-head .win{width:11px;height:11px;border-radius:50%}
-.mock-head .tag{margin-left:auto;font-size:.68rem;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.kpi{background:var(--surface2);border-radius:12px;padding:10px 12px}
-.kpi b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;display:block;line-height:1.15}
-.kpi span{font-size:.72rem;color:var(--muted);font-weight:600}
-.chart{display:flex;align-items:flex-end;gap:7px;height:96px;padding:6px 2px 0}
-.chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--aqua),var(--deep));min-height:8px}
-.chart i.hot{background:linear-gradient(180deg,var(--amber),#c97e14)}
-.chart-labels{display:flex;gap:7px;font-size:.64rem;color:var(--muted);font-weight:600}
-.chart-labels span{flex:1;text-align:center}
-.mock-rows{margin-top:14px;display:grid;gap:8px}
-.mock-row{display:flex;align-items:center;gap:10px;font-size:.86rem;background:var(--surface2);border-radius:10px;padding:9px 12px}
-.mock-row b{font-weight:700}
-.pill{margin-left:auto;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.pill.ok{background:var(--green-soft);color:var(--green)}
-.pill.warn{background:var(--amber-soft);color:#9a6410}
-@media (prefers-color-scheme:dark){.pill.warn{color:var(--amber)}}
-.phone{position:absolute;right:-14px;bottom:-26px;width:150px;background:var(--deep2);color:var(--on-deep);border-radius:22px;padding:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.14)}
-.phone h4{margin:0 0 8px;font-size:.78rem;font-family:"Bricolage Grotesque",sans-serif}
-.phone .prow{background:rgba(255,255,255,.08);border-radius:10px;padding:7px 9px;font-size:.7rem;margin-bottom:6px;line-height:1.35}
-.phone .prow b{display:block;font-size:.76rem}
-.phone .alert{color:#ffd28a;font-weight:700}
-@media(max-width:920px){.hero-in{grid-template-columns:1fr;padding-top:44px}.mock-wrap{margin-bottom:34px}.phone{right:6px}}
+/* Panel de ejemplo del hero */
+.panel{background:rgba(255,255,255,.97);color:var(--ink);border-radius:24px;
+  box-shadow:0 34px 80px rgba(0,0,0,.42);padding:22px;position:relative}
+.panel-head{display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.panel-head .avatar{width:38px;height:38px;border-radius:11px;background:var(--deep);
+  color:var(--amber);display:grid;place-items:center;font-weight:850;flex:none}
+.panel-head b{display:block;line-height:1.2}
+.panel-head span{font-size:.85rem;color:var(--muted)}
+.panel-head .hora{margin-left:auto;text-align:right;font-size:.82rem;color:var(--muted);font-weight:700}
+.panel-head .hora b{color:var(--deep);font-size:1.05rem}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.kpi .k-label{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-value{font-size:1.55rem;font-weight:850;letter-spacing:-.02em;line-height:1.15;margin-top:3px}
+.kpi .k-note{font-size:.86rem;color:var(--muted)}
+.kpi.warn{background:var(--amber-soft);border-color:#f0d9a8}
+.kpi.alert{background:#fdeee7;border-color:#f3cdbd}
+.aviso{display:flex;gap:11px;align-items:flex-start;background:var(--teal-soft);
+  border:1px solid #bfe3e3;border-radius:14px;padding:12px 14px;font-size:.94rem}
+.aviso b{color:#075a68}
+.panel-foot{margin-top:13px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.float-card{position:absolute;background:#fff;color:var(--ink);border-radius:15px;
+  box-shadow:var(--shadow);padding:11px 15px;font-size:.9rem;font-weight:700;
+  display:flex;gap:9px;align-items:center;max-width:250px}
+.float-card small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
+.float-a{top:-24px;right:22px;animation:floaty 5s ease-in-out infinite}
+.float-b{bottom:-24px;left:14px;animation:floaty 6s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;padding:56px 20px 72px;gap:58px}
+  .float-b{left:6px}
+}
+@media (max-width:520px){
+  .float-card{display:none}
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi .k-value{font-size:1.3rem}
+  .btn{width:100%}
+  .hero-ctas .btn{flex:1 1 100%}
+}
 
-/* sector strip */
-.strip{border-bottom:1px solid var(--line);background:var(--surface)}
-.strip-in{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;padding:16px 20px;font-weight:700;font-size:.9rem;color:var(--muted)}
-.strip-in span::before{content:"· ";color:var(--amber);font-weight:800}
+/* ---------- Franja de sectores ---------- */
+.sectores{background:var(--deep);color:var(--on-deep-muted);padding:20px 0}
+.sectores .wrap{display:flex;gap:12px 34px;flex-wrap:wrap;justify-content:center;
+  font-weight:700;font-size:.98rem;text-align:center}
+.sectores span{display:inline-flex;gap:9px;align-items:center}
+.sectores i{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
 
-/* ---------- Sections ---------- */
-section{padding:72px 0}
-.sec-head{max-width:42rem;margin-bottom:38px}
-.sec-kicker{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;color:var(--aqua);letter-spacing:.08em;text-transform:uppercase}
-.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;margin:10px 0 12px}
-.sec-head p{color:var(--muted);font-size:1.05rem}
+/* ---------- ¿Te suena? ---------- */
+.dolores{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dolor{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow-sm)}
+.dolor .ico{width:46px;height:46px;border-radius:13px;background:var(--amber-soft);
+  display:grid;place-items:center;margin-bottom:15px}
+.dolor h3{font-size:1.13rem;margin-bottom:8px}
+.dolor p{color:var(--muted);font-size:.99rem}
+.dolor .flecha{margin-top:14px;font-weight:800;color:var(--teal);font-size:.95rem}
+@media (max-width:900px){.dolores{grid-template-columns:1fr}}
 
-/* product feature */
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:var(--shadow)}
-.badge{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--amber-soft);color:#9a6410;padding:4px 11px;border-radius:999px}
-@media (prefers-color-scheme:dark){.badge{color:var(--amber)}}
-.feature h3{font-size:1.9rem;font-weight:800;margin:14px 0 10px}
-.feature .desc{color:var(--muted)}
-.feat-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:13px}
-.feat-list li{display:flex;gap:12px}
-.feat-list .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--aqua-soft);display:grid;place-items:center}
-.feat-list b{display:block}
-.feat-list span{color:var(--muted);font-size:.94rem}
-.flow{display:grid;gap:0}
-.flow-step{display:flex;gap:16px;position:relative;padding-bottom:26px}
-.flow-step:last-child{padding-bottom:0}
-.flow-step::before{content:"";position:absolute;left:19px;top:44px;bottom:2px;width:2px;background:var(--line)}
-.flow-step:last-child::before{display:none}
-.flow-num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;z-index:1}
-.flow-step b{display:block;font-size:1.02rem}
-.flow-step p{color:var(--muted);font-size:.94rem}
-.flow-title{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-@media(max-width:860px){.feature{grid-template-columns:1fr;padding:26px 22px}}
+/* ---------- Tarjetas generales ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:980px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;
+  transition:transform .16s ease,box-shadow .16s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .ico{width:50px;height:50px;border-radius:14px;background:var(--teal-soft);
+  display:grid;place-items:center}
+.card h3{font-size:1.22rem}
+.card p{color:var(--muted);font-size:.99rem}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.96rem}
+.card ul li{display:flex;gap:9px;align-items:flex-start}
+.card ul svg{flex:none;margin-top:4px}
+.ahorro{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ahorro b{font-size:1.28rem;color:var(--green);letter-spacing:-.01em}
+.ahorro span{font-size:.86rem;color:var(--muted)}
+.nota-orientativa{margin-top:20px;font-size:.92rem;color:var(--muted);
+  background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 
-/* MCP cards + chat */
-.mcp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
-.card h3{font-size:1.45rem;font-weight:800;margin:12px 0 8px}
-.card .desc{color:var(--muted);font-size:.98rem}
-.tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.tools code{font-family:"JetBrains Mono",monospace;font-size:.74rem;background:var(--surface2);border:1px solid var(--line);padding:4px 9px;border-radius:8px}
-.card ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem;display:grid;gap:6px}
-@media(max-width:860px){.mcp-grid{grid-template-columns:1fr}}
+/* ---------- Cómo trabajo ---------- */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:paso}
+.paso{position:relative;background:var(--deep);color:var(--on-deep);border-radius:var(--radius);
+  padding:30px 26px;overflow:hidden}
+.paso::after{content:counter(paso);counter-increment:paso;position:absolute;right:8px;top:-26px;
+  font-size:7.5rem;font-weight:900;color:rgba(255,255,255,.09);line-height:1}
+.paso .tag{background:rgba(242,168,29,.18);color:#ffd98a}
+.paso h3{font-size:1.35rem;margin:14px 0 10px;position:relative;z-index:1}
+.paso p{color:var(--on-deep-muted);position:relative;z-index:1;font-size:.99rem}
+.paso .precio{margin-top:16px;font-weight:850;color:var(--amber);position:relative;z-index:1}
+@media (max-width:900px){.pasos{grid-template-columns:1fr}}
+.banda-cta{margin-top:34px;background:linear-gradient(120deg,var(--amber),#ffc44d);
+  border-radius:24px;padding:34px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 22px 48px rgba(242,168,29,.35)}
+.banda-cta h3{font-size:clamp(1.45rem,3vw,2rem);color:#2a1a00;max-width:22em}
+.banda-cta p{color:#5c4300;font-weight:600;margin-top:6px;max-width:36em}
+.banda-cta .btn{margin-left:auto;background:var(--deep);color:var(--on-deep)}
+@media (max-width:760px){.banda-cta{padding:26px}.banda-cta .btn{margin-left:0;width:100%}}
 
-.chatbox{margin-top:22px;background:var(--deep2);color:var(--on-deep);border-radius:24px;padding:30px;display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
-.chatbox h3{font-size:1.6rem;font-weight:800;margin-bottom:10px}
-.chatbox p{color:var(--on-deep-muted)}
-.chat-qs{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.chat-qs button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:var(--on-deep);border-radius:999px;padding:10px 15px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;min-height:42px}
-.chat-qs button:hover,.chat-qs button[aria-pressed="true"]{background:var(--amber);color:#241703;border-color:var(--amber)}
-.chat-win{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:18px;min-height:230px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:11px 15px;border-radius:15px;font-size:.95rem;line-height:1.5}
-.msg.user{align-self:flex-end;background:var(--amber);color:#241703;border-bottom-right-radius:4px;font-weight:600}
-.msg.bot{align-self:flex-start;background:rgba(255,255,255,.1);border-bottom-left-radius:4px}
-.msg.bot b{color:#ffd28a}
-.chat-note{font-size:.76rem;color:var(--on-deep-muted);margin-top:4px}
-@media(max-width:860px){.chatbox{grid-template-columns:1fr;padding:24px 20px}}
+/* ---------- Precios / planes ---------- */
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;position:relative}
+.plan.destacado{border:2px solid var(--amber);box-shadow:0 24px 52px rgba(242,168,29,.28)}
+.plan .ribbon{position:absolute;top:-14px;left:24px;background:var(--amber);color:#231600;
+  font-weight:850;font-size:.8rem;padding:5px 13px;border-radius:999px;letter-spacing:.04em}
+.plan h3{font-size:1.25rem}
+.plan .desde{font-size:.9rem;color:var(--muted);font-weight:700}
+.plan .precio{font-size:2.35rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+.plan .precio small{font-size:1rem;font-weight:700;color:var(--muted)}
+.plan ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:.97rem}
+.plan ul li{display:flex;gap:9px;align-items:flex-start}
+.plan ul svg{flex:none;margin-top:4px}
+.plan .btn{margin-top:auto}
+@media (max-width:980px){.planes{grid-template-columns:1fr}.plan.destacado{order:-1}}
 
-/* AgendaPyme */
-.agenda-card{margin-top:22px}
-.agenda-modes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-block:1px solid var(--line)}
-.agenda-mode{padding:22px 26px 22px 0}
-.agenda-mode + .agenda-mode{padding-left:26px;border-left:1px solid var(--line)}
-.agenda-mode h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;margin:0 0 6px}
-.agenda-mode p{color:var(--muted);font-size:.96rem}
-.agenda-card .btn{margin-top:24px}
-@media(max-width:760px){.agenda-modes{grid-template-columns:1fr}.agenda-mode{padding:20px 0}.agenda-mode + .agenda-mode{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+/* ---------- Productos ---------- */
+.producto-estrella{display:grid;grid-template-columns:1.05fr .95fr;gap:0;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.producto-estrella .texto{padding:38px}
+.producto-estrella h3{font-size:clamp(1.6rem,3.4vw,2.25rem);margin:14px 0 12px}
+.producto-estrella .texto>p{color:var(--muted)}
+.mini-panel{background:linear-gradient(160deg,var(--deep2),var(--deep));color:var(--on-deep);
+  padding:32px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.mini-panel .fila{display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:13px}
+.mini-panel .fila:last-of-type{border-bottom:0}
+.mini-panel .fila span{color:var(--on-deep-muted);font-size:.94rem}
+.mini-panel .fila b{font-size:1.35rem;letter-spacing:-.01em;text-align:right}
+.barras{display:flex;align-items:flex-end;gap:7px;height:86px;margin-top:4px}
+.barras i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#3ec6cf,#0b7285);min-height:12%}
+.barras i:last-child{background:linear-gradient(180deg,#ffc44d,var(--amber))}
+@media (max-width:900px){.producto-estrella{grid-template-columns:1fr}.producto-estrella .texto{padding:28px}}
+.flujo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.flujo div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.flujo b{display:flex;align-items:center;gap:9px;font-size:1rem;margin-bottom:6px}
+.flujo b i{width:26px;height:26px;border-radius:50%;background:var(--deep);color:var(--amber);
+  display:grid;place-items:center;font-style:normal;font-size:.85rem;flex:none}
+.flujo p{color:var(--muted);font-size:.93rem}
+@media (max-width:900px){.flujo{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.flujo{grid-template-columns:1fr}}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
-.svc-item{padding:26px 26px 26px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
-.svc-item:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}
-.svc-item .num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--aqua);font-size:.85rem;padding-top:4px}
-.svc-item h3{font-size:1.18rem;font-weight:700;margin-bottom:6px}
-.svc-item p{color:var(--muted);font-size:.96rem}
-@media(max-width:760px){.svc{grid-template-columns:1fr}.svc-item:nth-child(even){padding-left:0;border-left:none}}
+/* ---------- Demo asistente ---------- */
+.demo{background:var(--deep);border-radius:26px;padding:38px;color:var(--on-deep);
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center}
+.demo h3{font-size:clamp(1.55rem,3.2vw,2.1rem);margin:12px 0 12px}
+.demo p{color:var(--on-deep-muted)}
+.preguntas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.preguntas button{background:rgba(255,255,255,.08);color:var(--on-deep);
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px;
+  font:inherit;font-size:.94rem;font-weight:650;cursor:pointer;text-align:left}
+.preguntas button:hover,.preguntas button[aria-pressed="true"]{
+  background:var(--amber);color:#231600;border-color:var(--amber)}
+.chat{background:#fff;color:var(--ink);border-radius:20px;padding:22px;min-height:230px;
+  display:flex;flex-direction:column;gap:14px;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.burbuja{max-width:88%;padding:13px 16px;border-radius:17px;font-size:.99rem}
+.burbuja.yo{align-self:flex-end;background:var(--deep);color:var(--on-deep);border-bottom-right-radius:5px}
+.burbuja.ia{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:5px}
+.burbuja.ia b{color:var(--deep)}
+.chat .pie{margin-top:auto;font-size:.8rem;color:var(--muted)}
+@media (max-width:900px){.demo{grid-template-columns:1fr;padding:28px}}
 
-.support-callout{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;background:linear-gradient(150deg,var(--deep),var(--deep2));color:var(--on-deep);border-radius:24px;padding:34px;margin-bottom:38px;align-items:center}
-.support-callout h3{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:800;margin-bottom:10px}
-.support-callout p{color:var(--on-deep-muted)}
-.support-callout .btn{margin-top:22px}
-.symptoms{list-style:none;margin:0;padding:0;display:grid;gap:11px}
-.symptoms li{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:12px 15px;font-size:.96rem}
-.symptoms li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--amber);color:#241703;display:grid;place-items:center;font-weight:800;font-size:.82rem;margin-top:1px}
-@media(max-width:860px){.support-callout{grid-template-columns:1fr;padding:26px 22px}}
+/* ---------- Sobre mí ---------- */
+.sobre{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:stretch}
+.tarjeta-yo{background:linear-gradient(160deg,var(--deep2),var(--deep));color:var(--on-deep);
+  border-radius:26px;padding:34px;display:flex;flex-direction:column;gap:16px}
+.iniciales{width:76px;height:76px;border-radius:22px;background:var(--amber);color:#231600;
+  display:grid;place-items:center;font-size:1.7rem;font-weight:900}
+.tarjeta-yo h3{font-size:1.55rem}
+.tarjeta-yo p{color:var(--on-deep-muted)}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto}
+.cifras div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:15px;padding:14px;text-align:center}
+.cifras b{display:block;font-size:1.3rem;color:var(--amber)}
+.cifras span{font-size:.8rem;color:var(--on-deep-muted);font-weight:650}
+@media (max-width:900px){.sobre{grid-template-columns:1fr}}
 
-/* process + about */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
-.step .n{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--aqua);line-height:1}
-.step h3{font-size:1.08rem;margin:12px 0 7px}
-.step p{color:var(--muted);font-size:.93rem}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
-.about-card{background:linear-gradient(160deg,var(--deep),var(--deep2));color:var(--on-deep);border-radius:24px;padding:32px}
-.about-card .initials{width:72px;height:72px;border-radius:20px;background:var(--amber);color:#241703;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;margin-bottom:18px}
-.about-card h3{font-size:1.5rem}
-.about-card p{color:var(--on-deep-muted);margin-top:8px;font-size:.97rem}
-.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
-.about-stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px}
-.about-stats b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;display:block}
-.about-stats span{font-size:.72rem;color:var(--on-deep-muted);font-weight:600}
-.timeline{display:grid;gap:0}
-.tl{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
-.tl:first-child{padding-top:4px}
-.tl .when{flex:none;width:104px;font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;color:var(--aqua);padding-top:3px}
-.tl b{display:block;font-size:1.03rem}
-.tl p{color:var(--muted);font-size:.95rem}
-@media(max-width:860px){.about{grid-template-columns:1fr}.tl .when{width:82px}}
-
-/* FAQ */
-.faq{max-width:820px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;padding:19px 34px 19px 0;position:relative;list-style:none;min-height:44px}
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+summary{cursor:pointer;font-weight:800;padding:19px 0;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.4rem;color:var(--aqua);font-weight:700}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal);flex:none;font-weight:700}
 details[open] summary::after{content:"–"}
-details p{color:var(--muted);padding:0 0 20px;max-width:44rem}
+details p{color:var(--muted);padding:0 0 20px;max-width:46em}
 
-/* contact */
-.contact{background:linear-gradient(160deg,var(--deep),var(--deep2));color:var(--on-deep);border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
-.contact h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;margin-bottom:12px}
-.contact .lead{color:var(--on-deep-muted)}
-.contact-ways{display:grid;gap:12px;margin-top:28px}
-.way{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:14px 17px;text-decoration:none;min-height:56px}
-.way:hover{background:rgba(255,255,255,.11)}
-.way small{display:block;color:var(--on-deep-muted);font-size:.76rem;font-weight:600}
-.way b{font-size:1.02rem;word-break:break-all}
-form{display:grid;gap:14px}
-label{font-weight:700;font-size:.9rem;display:grid;gap:7px}
-input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:var(--on-deep);min-height:48px;width:100%}
-select option{color:#10201d}
-textarea{min-height:104px;resize:vertical}
-input::placeholder,textarea::placeholder{color:var(--on-deep-muted)}
-.form-btns{display:flex;flex-wrap:wrap;gap:11px}
-.btn-wa{background:#25d366;color:#07331a}
-.form-note{font-size:.82rem;color:var(--on-deep-muted)}
-@media(max-width:860px){.contact{grid-template-columns:1fr;padding:30px 22px}}
+/* ---------- Contacto ---------- */
+.contacto{background:linear-gradient(150deg,#041f1d,var(--deep) 55%,#0a4a44);
+  color:var(--on-deep);border-radius:30px;padding:46px;display:grid;
+  grid-template-columns:.92fr 1.08fr;gap:44px;position:relative;overflow:hidden}
+.contacto::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,168,29,.30),transparent 65%);
+  top:-260px;right:-160px;pointer-events:none}
+.contacto h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:12px 0 14px;position:relative}
+.contacto .intro{color:var(--on-deep-muted);position:relative}
+.datos-contacto{display:grid;gap:14px;margin-top:28px;position:relative}
+.dato{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:15px 17px;text-decoration:none}
+.dato:hover{background:rgba(255,255,255,.12)}
+.dato .ico{width:44px;height:44px;border-radius:12px;background:var(--amber);
+  display:grid;place-items:center;flex:none}
+.dato small{display:block;color:var(--on-deep-muted);font-weight:700;font-size:.82rem;
+  text-transform:uppercase;letter-spacing:.08em}
+.dato b{font-size:1.08rem;word-break:break-word}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:28px;position:relative;
+  box-shadow:0 28px 64px rgba(0,0,0,.35)}
+form h3{font-size:1.3rem;margin-bottom:6px}
+form .sub{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.campo{margin-bottom:15px}
+.campo label{display:block;font-weight:750;font-size:.93rem;margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:1rem;
+  padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.campo textarea{min-height:104px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  outline:3px solid rgba(242,168,29,.55);border-color:var(--amber)}
+.dos-columnas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-botones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.form-nota{font-size:.84rem;color:var(--muted);margin-top:13px}
+@media (max-width:900px){.contacto{grid-template-columns:1fr;padding:30px 22px}}
+@media (max-width:560px){.dos-columnas,.form-botones{grid-template-columns:1fr}}
 
-footer{padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.9rem}
-.foot-in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
-footer a{font-weight:600}
+footer{padding:42px 0 96px;color:var(--muted);font-size:.94rem}
+footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer nav{position:static;background:none;border:0;backdrop-filter:none}
+footer a{font-weight:650}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:120;display:inline-flex;align-items:center;gap:9px;
+  background:#1faa55;color:#fff;font-weight:850;text-decoration:none;padding:14px 20px;
+  border-radius:999px;box-shadow:0 16px 36px rgba(31,170,85,.45)}
+.wa-float:hover{background:#178a44}
+@media (max-width:520px){.wa-float span{display:none}.wa-float{padding:15px}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<nav aria-label="Principal">
+<nav aria-label="Navegación principal">
   <div class="nav-in">
-    <a class="brand" href="#inicio">
-      <span class="drop" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 1 1 6 13.6C6 10.6 8.5 7.2 12 3Z" fill="#7ee2a8"/></svg></span>
-      <span>Manuel Leva<small>SOFTWARE PARA PYMES · MURCIA</small></span>
+    <a class="brand" href="#inicio" aria-label="Manuel Leva, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 64 64"><path d="M14 48V16l18 20 18-20v32" fill="none" stroke="#f2a81d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span><span class="brand-name">Manuel Leva</span><span class="brand-sub">Automatización · .NET · Murcia</span></span>
     </a>
     <div class="nav-links">
-      <a href="#productos">Productos</a>
-      <a href="#servicios">Ayuda a empresas</a>
+      <a href="#automatizaciones">Automatizaciones</a>
       <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#servicios">Servicios y precios</a>
+      <a href="#productos">Productos</a>
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="#faq">Preguntas</a>
+      <a href="#preguntas">Preguntas</a>
     </div>
-    <a class="btn btn-primary nav-cta" href="#contacto">Solicitar demo</a>
+    <a class="btn btn-amber nav-cta" href="#contacto">Auditoría gratuita</a>
   </div>
 </nav>
 
+<main id="contenido">
+<!-- ================= HERO ================= -->
 <header class="hero" id="inicio">
-  <div class="wrap hero-in">
+  <div class="hero-in">
     <div>
-      <span class="eyebrow"><span class="dot"></span> Disponible para nuevos proyectos</span>
-      <h1>Software de gestión que entiende tu negocio. <em>Y ahora también te escucha.</em></h1>
-      <p class="lead">Soy Manuel Leva, programador sénior .NET en Murcia con más de 20 años creando aplicaciones de gestión. Ayudo a empresas a <strong>crear programas a medida en C# y SQL Server</strong>, a <strong>mejorar los que ya tienen</strong> con nuevas funcionalidades y a <strong>corregir los errores</strong> que les hacen perder tiempo. Y además desarrollo productos listos para usar, como <strong>RegantesPyme</strong> y <strong>AgendaPyme</strong> —agenda personal y de empresa con avisos a tu medida—, y asistentes de IA sobre tus datos.</p>
+      <span class="pill"><span class="dot" aria-hidden="true"></span>Auditoría gratuita de tareas repetitivas · 30 minutos</span>
+      <h1>Automatizo las tareas que te <span class="hl">quitan horas</span></h1>
+      <p class="hero-sub">Informes, avisos de impagos, control de stock y pedidos pendientes, hechos solos cada día. <strong>Con tu programa actual, sin cambiarlo todo.</strong> Soy Manuel Antonio Leva Jumilla, programador sénior .NET en Murcia, con más de 20 años en software de gestión, C#, SQL Server y APIs.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#contacto">Pedir una demo gratuita</a>
-        <a class="btn btn-ghost" href="#productos">Ver productos ↓</a>
+        <a class="btn btn-amber" href="#contacto">Quiero mi auditoría gratuita
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#automatizaciones">Ver qué se puede automatizar</a>
       </div>
-      <div class="hero-points">
-        <span>Trato directo, sin intermediarios</span>
-        <span>Implantación y formación incluidas</span>
-        <span>Soporte en español, desde Murcia</span>
-        <span>Corrección de errores y mejoras</span>
-      </div>
+      <ul class="hero-trust">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#f2a81d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Trato directo, sin intermediarios</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#f2a81d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Precio cerrado antes de empezar</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#f2a81d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Soporte en español, desde Murcia</li>
+      </ul>
     </div>
-    <div class="mock-wrap">
-      <div class="mock" role="img" aria-label="Vista ilustrativa del panel de RegantesPyme con consumo mensual, comuneros y estado de la facturación">
-        <div class="mock-head">
-          <span class="win" style="background:#e0655a"></span><span class="win" style="background:#e8b34b"></span><span class="win" style="background:#4caf7d"></span>
-          RegantesPyme · Panel
-          <span class="tag">Datos de ejemplo</span>
+
+    <div style="position:relative">
+      <div class="float-card float-a" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0" stroke="#0b7285" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Aviso de impago preparado<small>Listo para tu aprobación</small></span>
+      </div>
+      <div class="panel" role="img" aria-label="Ejemplo de informe diario automático recibido a las 8 de la mañana con ventas, pedidos pendientes, stock bajo e impagos">
+        <div class="panel-head">
+          <span class="avatar" aria-hidden="true">8:00</span>
+          <span><b>Tu informe de cada mañana</b><span>Enviado solo, sin que nadie lo prepare</span></span>
+          <span class="hora"><b>Hoy</b><br>antes de abrir</span>
         </div>
         <div class="kpis">
-          <div class="kpi"><b>1.284</b><span>Comuneros</span></div>
-          <div class="kpi"><b>86.420 m³</b><span>Consumo del mes</span></div>
-          <div class="kpi"><b>97,2 %</b><span>Recibos cobrados</span></div>
+          <div class="kpi"><div class="k-label">Ventas de ayer</div><div class="k-value">4.286 €</div><div class="k-note">63 pedidos servidos</div></div>
+          <div class="kpi warn"><div class="k-label">Pedidos pendientes</div><div class="k-value">11</div><div class="k-note">3 llevan más de 2 días</div></div>
+          <div class="kpi warn"><div class="k-label">Stock bajo mínimo</div><div class="k-value">7 refs.</div><div class="k-note">Propuesta de pedido lista</div></div>
+          <div class="kpi alert"><div class="k-label">Facturas vencidas</div><div class="k-value">2.940 €</div><div class="k-note">5 clientes · avisos en borrador</div></div>
         </div>
-        <div class="chart" aria-hidden="true">
-          <i style="height:38%"></i><i style="height:44%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:74%"></i><i class="hot" style="height:96%"></i><i class="hot" style="height:88%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:49%"></i><i style="height:41%"></i><i style="height:36%"></i>
+        <div class="aviso">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#0b7285"/></svg>
+          <span><b>Hecho sin teclear nada:</b> el sistema ha leído tu programa, ha calculado y te lo ha dejado en el correo. Tú solo decides.</span>
         </div>
-        <div class="chart-labels" aria-hidden="true"><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
-        <div class="mock-rows">
-          <div class="mock-row"><b>Facturación de junio</b><span class="pill ok">Remesa enviada</span></div>
-          <div class="mock-row"><b>Lecturas sector 4</b><span class="pill warn">12 pendientes</span></div>
-        </div>
-        <div class="phone" aria-hidden="true">
-          <h4>📱 Lecturas en campo</h4>
-          <div class="prow"><b>Contador C-1042</b>Consumo: 312 m³ ✓</div>
-          <div class="prow"><b>Contador C-1043</b><span class="alert">⚠ Lectura anómala</span></div>
-          <div class="prow"><b>Contador C-1044</b>Consumo: 187 m³ ✓</div>
-        </div>
+        <div class="panel-foot"><span>Ejemplo ilustrativo con datos ficticios</span><span>Solo lectura · con registro</span></div>
+      </div>
+      <div class="float-card float-b" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Remesa generada<small>Sin copiar ni pegar</small></span>
       </div>
     </div>
   </div>
 </header>
 
-<div class="strip" aria-label="Sectores">
-  <div class="strip-in">
-    <span>Comunidades de regantes</span><span>Almacenes y logística</span><span>Distribución y tiendas</span><span>Gestión y contabilidad</span><span>Flotas y geolocalización</span><span>Agenda y avisos para equipos</span>
+<div class="sectores" aria-label="Sectores con los que trabajo">
+  <div class="wrap">
+    <span><i></i>Comunidades de regantes</span>
+    <span><i></i>Distribución y tiendas</span>
+    <span><i></i>Almacenes y logística</span>
+    <span><i></i>Gestión y contabilidad</span>
+    <span><i></i>Asesorías y fincas</span>
+    <span><i></i>Equipos con agenda y avisos</span>
   </div>
 </div>
 
-<main>
-<!-- ============ PRODUCTOS ============ -->
-<section id="productos">
+<!-- ================= ¿TE SUENA? ================= -->
+<section class="section" aria-labelledby="suena-titulo">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Productos</span>
-      <h2>Soluciones ya construidas, listas para implantar</h2>
-      <p>Productos propios desarrollados en .NET 10 con SQL Server, pensados para pymes que quieren dejar atrás las hojas de cálculo sin meterse en un ERP gigante.</p>
+    <div class="section-head reveal">
+      <span class="eyebrow">El problema</span>
+      <h2 id="suena-titulo">¿Te suena alguna de estas?</h2>
+      <p>Son las tareas que más horas roban en una pyme. No necesitan un programa nuevo: necesitan que alguien las automatice sobre el que ya tienes.</p>
+    </div>
+    <div class="dolores">
+      <article class="dolor reveal">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#9a6200" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="#9a6200" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>«Cada mañana monto el mismo informe»</h3>
+        <p>Entrar al programa, sacar listados, pasarlos a Excel y enviarlos. Media hora diaria que nadie te devuelve.</p>
+        <p class="flecha">→ Informe diario automático a las 8:00</p>
+      </article>
+      <article class="dolor reveal">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="#9a6200" stroke-width="2"/><path d="M3 10h18M7 15h4" stroke="#9a6200" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>«Perseguimos impagos cuando ya es tarde»</h3>
+        <p>Facturas vencidas que se detectan semanas después, y recordatorios escritos a mano uno a uno.</p>
+        <p class="flecha">→ Avisos escalonados, en borrador para aprobar</p>
+      </article>
+      <article class="dolor reveal">
+        <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z" stroke="#9a6200" stroke-width="2" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="#9a6200" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>«Nos enteramos sin stock cuando pide el cliente»</h3>
+        <p>Roturas que cuestan pedidos y compras al proveedor hechas a ojo, copiando el pedido anterior.</p>
+        <p class="flecha">→ Aviso de stock bajo y propuesta de pedido</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTOMATIZACIONES ================= -->
+<section class="section" id="automatizaciones" aria-labelledby="auto-titulo" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Servicio principal</span>
+      <h2 id="auto-titulo">Automatizaciones para tu empresa</h2>
+      <p>Primero lo aburrido y seguro: informes, avisos y documentos que se hacen solos, con registro de todo y aviso si algo falla. La inteligencia artificial entra después, donde de verdad aporta, y siempre con aprobación humana en lo que tiene consecuencias.</p>
     </div>
 
-    <article class="feature">
+    <div class="grid-3">
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="#0b7285" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <span class="tag tag-green">Para empezar</span>
+        <h3>Informe diario automático</h3>
+        <p>Cada mañana, en tu correo: ventas de ayer, pedidos pendientes, stock crítico y cobros por vencer. Sin entrar al programa ni montar Excels.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Lee tu base de datos en solo lectura</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Resumen claro + Excel o PDF adjunto</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Si algo falla, te llega aviso, no silencio</li>
+        </ul>
+        <div class="ahorro"><b>2–5 h/semana</b><span>ahorro típico orientativo</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0" stroke="#0b7285" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="tag tag-green">Para empezar</span>
+        <h3>Avisos de impagos y vencimientos</h3>
+        <p>El sistema vigila qué vence y qué está vencido, y te prepara los recordatorios escalonados —amable primero, firme después— en borrador.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Nada se envía a tus clientes sin tu visto bueno</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Registro de qué se envió, a quién y cuándo</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cobrar antes, sin perseguir a mano</li>
+        </ul>
+        <div class="ahorro"><b>3–8 h/mes</b><span>ahorro típico orientativo, y cobro antes</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z" stroke="#0b7285" stroke-width="2" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="#0b7285" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <span class="tag">Almacén y tiendas</span>
+        <h3>Stock bajo y pedidos pendientes</h3>
+        <p>Aviso diario de referencias bajo mínimo y lotes que caducan, con propuesta de pedido calculada por consumo para que solo tengas que confirmarla.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Menos roturas y menos ventas perdidas</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Criterio FEFO: primero lo que antes caduca</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Respaldado por AlmacénPyme MCP</li>
+        </ul>
+        <div class="ahorro"><b>3–6 h/semana</b><span>ahorro típico orientativo</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6V3Z" stroke="#0b7285" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="#0b7285" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="tag">Facturación</span>
+        <h3>Facturación y remesas sin teclear</h3>
+        <p>De las lecturas o servicios a la factura y al fichero del banco, sin pasar datos a mano ni duplicar recibos.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Remesas Norma 19 (SEPA) listas para tu banco</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Control de devoluciones y morosidad</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Es el núcleo de RegantesPyme</li>
+        </ul>
+        <div class="ahorro"><b>5–15 h/mes</b><span>ahorro típico orientativo según volumen</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 7h11m-4-4 4 4-4 4M16 17H5m4 4-4-4 4-4" stroke="#0b7285" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="tag">Integraciones</span>
+        <h3>Datos que pasan solos entre programas</h3>
+        <p>Pedidos de la web a tu gestión, albaranes a contabilidad, precios entre tiendas: una sola fuente de datos, sin copiar y pegar.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>APIs, ficheros Excel/CSV y avisos en tiempo real</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Validaciones y aviso si algo no cuadra</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desaparecen los errores de transcripción</li>
+        </ul>
+        <div class="ahorro"><b>4–10 h/semana</b><span>ahorro típico orientativo según volumen</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1 5H8c0-1.8-1-3-1-5a5 5 0 0 1 5-5ZM9 17h6M10 21h4" stroke="#0b7285" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="tag tag-teal">IA con control</span>
+        <h3>Pregúntale a tus datos</h3>
+        <p>«¿Qué clientes me deben más de 30 días?» «¿Qué se queda sin stock esta semana?» Respuestas al momento, en lenguaje natural.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Solo lectura: consulta, nunca modifica</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Solo las consultas que aprobemos juntos</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>DatosPyme MCP y AlmacénPyme MCP</li>
+        </ul>
+        <div class="ahorro"><b>Al momento</b><span>sin esperar a que nadie prepare un listado</span></div>
+      </article>
+    </div>
+
+    <p class="nota-orientativa"><strong>Sobre las horas ahorradas:</strong> son estimaciones típicas orientativas, no promesas. En la auditoría gratuita las contrastamos con tus tareas reales y te dejo la lista ordenada por ahorro estimado antes de que decidas nada.</p>
+  </div>
+</section>
+
+<!-- ================= CÓMO TRABAJO ================= -->
+<section class="section" id="como-trabajo" aria-labelledby="como-titulo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo trabajo</span>
+      <h2 id="como-titulo">Tres pasos, sin sorpresas</h2>
+      <p>Empiezas gratis, pruebas con una sola automatización y solo sigues si el ahorro se ve. Así de simple.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso reveal">
+        <span class="tag">Paso 1 · Gratis</span>
+        <h3>Auditoría de tareas repetitivas</h3>
+        <p>30 minutos de conversación guiada: qué se hace cada día, semana y mes a mano, cuánto tarda y qué pasa si se olvida. Te quedas con la lista de 3 candidatos ordenados por horas ahorradas, aunque no sigamos.</p>
+        <p class="precio">0 € · Sin compromiso</p>
+      </article>
+      <article class="paso reveal">
+        <span class="tag">Paso 2 · Piloto</span>
+        <h3>Una automatización funcionando</h3>
+        <p>Implanto la de mayor ahorro y menor riesgo en 1–3 semanas, con precio cerrado por escrito y medición de horas antes y después. Si no ahorra lo estimado, te lo digo y lo ajustamos.</p>
+        <p class="precio">Precio cerrado antes de empezar</p>
+      </article>
+      <article class="paso reveal">
+        <span class="tag">Paso 3 · Mantenimiento</span>
+        <h3>Vigilada y mejorando</h3>
+        <p>Mensualidad con vigilancia —aviso si algo falla—, pequeños ajustes, soporte directo conmigo y una mejora pequeña al mes. Para que siga viva dentro de un año.</p>
+        <p class="precio">Mensualidad a acordar según alcance</p>
+      </article>
+    </div>
+
+    <div class="banda-cta reveal">
       <div>
-        <span class="badge">Producto estrella</span>
+        <h3>¿Qué tarea te quita más horas cada semana?</h3>
+        <p>Cuéntamela en la auditoría gratuita y te digo si se puede automatizar, cuánto ahorrarías y cuánto costaría. Sin compromiso.</p>
+      </div>
+      <a class="btn" href="#contacto">Pedir la auditoría gratuita</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS Y PRECIOS ================= -->
+<section class="section" id="servicios" aria-labelledby="servicios-titulo" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Servicios y precios orientativos</span>
+      <h2 id="servicios-titulo">También me hago cargo de tu programa</h2>
+      <p>Si tu aplicación en C# y SQL Server falla, se ha quedado corta o nadie la mantiene, no hace falta cambiarla entera. Estos son los precios de partida; el precio final se cierra por escrito antes de tocar nada.</p>
+    </div>
+
+    <div class="planes">
+      <article class="plan reveal">
+        <span class="tag tag-teal">Auditoría técnica</span>
+        <h3>Revisión de tu programa y tu base de datos</h3>
+        <div><span class="desde">desde</span> <span class="precio">190 €<small>*</small></span></div>
+        <p class="muted">Informe cerrado en pocos días, sin desarrollar nada: estado del código y de SQL Server, copias de seguridad, riesgos y plan de mejora ordenado.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Qué está pasando, explicado sin tecnicismos</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Qué conviene arreglar primero y cuánto costaría</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Si no tiene arreglo razonable, también te lo digo</li>
+        </ul>
+        <a class="btn btn-outline" href="#contacto" data-interes="Auditoría técnica de mi programa">Solicitar una revisión</a>
+      </article>
+
+      <article class="plan destacado reveal">
+        <span class="ribbon">Lo más pedido</span>
+        <span class="tag">Mantenimiento mensual</span>
+        <h3>Soporte y mejoras de tu gestión .NET/SQL</h3>
+        <div><span class="desde">desde</span> <span class="precio">299 €<small>/mes*</small></span></div>
+        <p class="muted">Bolsa mensual de horas para corrección de errores, mejoras, nuevas funcionalidades y automatizaciones pequeñas, con trato directo con quien programa.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desde 299 €/mes (6 h) · 499 €/mes (10 h)*</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Alcance escrito: qué entra y qué no</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Informe mensual de lo hecho</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sin tickets eternos: hablas conmigo</li>
+        </ul>
+        <a class="btn btn-amber" href="#contacto" data-interes="Mantenimiento mensual .NET/SQL">Quiero mantenimiento</a>
+      </article>
+
+      <article class="plan reveal">
+        <span class="tag tag-teal">Mentoría práctica</span>
+        <h3>Mentoría .NET y SQL Server en español</h3>
+        <div><span class="desde">desde</span> <span class="precio">25 €<small>/hora*</small></span></div>
+        <p class="muted">Para programadores que ya trabajan y quieren dar el salto: SQL Server, APIs, modernizar aplicaciones heredadas y preparar entrevistas técnicas.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sesiones prácticas sobre tu código real</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>De Windows Forms y .NET Framework a APIs modernas</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>En español y sin rodeos teóricos</li>
+        </ul>
+        <a class="btn btn-outline" href="#contacto" data-interes="Mentoría .NET/SQL">Pedir mentoría</a>
+      </article>
+    </div>
+
+    <p class="nota-orientativa">* Precios «desde» orientativos, sin IVA, a confirmar según alcance antes de empezar. Ningún trabajo empieza sin precio cerrado por escrito.</p>
+
+    <div class="grid-3" style="margin-top:26px">
+      <article class="card reveal">
+        <h3>Programas a medida en C# y SQL Server</h3>
+        <p>Aplicaciones de escritorio, web y Android para tu proceso concreto: facturación, almacén, producción, partes de trabajo… Sin funciones que no necesitas.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Mejoras y corrección de errores</h3>
+        <p>Informes, pantallas y módulos nuevos sobre tu aplicación actual, y localización de los fallos que te hacen perder tiempo: errores al guardar, cálculos que no cuadran, bloqueos.</p>
+      </article>
+      <article class="card reveal">
+        <h3>APIs, integraciones y SQL Server</h3>
+        <p>Conecto tus sistemas entre sí y con terceros —tienda online, banco, transportistas, contabilidad— y optimizo consultas e informes que tardan minutos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTOS ================= -->
+<section class="section" id="productos" aria-labelledby="productos-titulo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Productos propios · La prueba</span>
+      <h2 id="productos-titulo">Software ya construido, listo para implantar</h2>
+      <p>Productos desarrollados en .NET 10 con SQL Server, pensados para pymes que quieren dejar atrás las hojas de cálculo sin meterse en un ERP gigante. Puedo enseñártelos funcionando con datos de ejemplo.</p>
+    </div>
+
+    <article class="producto-estrella reveal">
+      <div class="texto">
+        <span class="tag">Producto estrella</span>
         <h3>RegantesPyme</h3>
-        <p class="desc">Gestión integral para <strong>comunidades de regantes</strong>: del contador al banco, sin papeles ni cálculos a mano. Aplicación de escritorio para la oficina y app Android para tomar lecturas en el campo.</p>
-        <ul class="feat-list">
-          <li><span class="ic">👥</span><div><b>Comuneros y contadores</b><span>Fichas completas, parcelas, sectores, deuda e histórico de consumo de cada comunero.</span></div></li>
-          <li><span class="ic">📱</span><div><b>Lecturas en campo con el móvil</b><span>Ruta por sectores, cálculo de consumo al instante y aviso si una lectura es decreciente o anómala.</span></div></li>
-          <li><span class="ic">🧾</span><div><b>Facturación y remesas Norma 19</b><span>Tarifas por tramos, emisión de recibos y fichero bancario SEPA listo para enviar a tu banco.</span></div></li>
-          <li><span class="ic">🔐</span><div><b>Roles, auditoría y ayuda integrada</b><span>Usuarios con permisos (administrador, facturación, consulta), registro de quién hace qué y guía de ayuda dentro de la aplicación.</span></div></li>
-          <li><span class="ic">📊</span><div><b>Gráficos y estadísticas</b><span>Consumo por periodo y sector, morosidad y evolución de la recaudación de un vistazo.</span></div></li>
+        <p class="lead"><strong>Gestión integral para comunidades de regantes:</strong> del contador al banco, sin papeles ni cálculos a mano. Aplicación de escritorio para la oficina y app Android para tomar lecturas en el campo.</p>
+        <ul style="margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px">
+          <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:4px"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Comuneros, parcelas y contadores</strong> con deuda e histórico de consumo.</span></li>
+          <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:4px"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Lecturas en campo con el móvil</strong>, consumo al instante y aviso si una lectura es anómala.</span></li>
+          <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:4px"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Facturación por tramos y remesas Norma 19</strong> listas para enviar a tu banco.</span></li>
+          <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:4px"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Roles, auditoría y ayuda integrada</strong>: cada usuario ve lo que le corresponde.</span></li>
         </ul>
-        <p style="margin-top:24px"><a class="btn btn-deep" href="#contacto" data-interest="RegantesPyme">Quiero ver RegantesPyme →</a></p>
+        <p style="margin-top:26px"><a class="btn btn-deep" href="#contacto" data-interes="RegantesPyme (comunidades de regantes)">Quiero ver RegantesPyme</a></p>
       </div>
-      <div>
-        <p class="flow-title">Así fluye el trabajo cada periodo</p>
-        <div class="flow">
-          <div class="flow-step"><span class="flow-num">1</span><div><b>Se toman las lecturas</b><p>El lector recorre su sector con la app Android y registra cada contador; la aplicación avisa al momento si algo no cuadra.</p></div></div>
-          <div class="flow-step"><span class="flow-num">2</span><div><b>Se calcula el consumo</b><p>RegantesPyme aplica tu tarifa por tramos y genera los importes de cada comunero automáticamente.</p></div></div>
-          <div class="flow-step"><span class="flow-num">3</span><div><b>Se factura sin duplicados</b><p>Emisión protegida: aunque dos personas facturen a la vez, no se duplican recibos ni se solapa la numeración.</p></div></div>
-          <div class="flow-step"><span class="flow-num">4</span><div><b>Se remesa al banco</b><p>Genera el fichero Norma 19 (SEPA) y controla devoluciones y morosidad desde el mismo panel.</p></div></div>
+      <div class="mini-panel" role="img" aria-label="Panel de ejemplo de RegantesPyme con comuneros, consumo del mes y recibos cobrados">
+        <div class="fila"><span>Comuneros</span><b>1.284</b></div>
+        <div class="fila"><span>Consumo del mes</span><b>86.420 m³</b></div>
+        <div class="fila"><span>Recibos cobrados</span><b>97,2 %</b></div>
+        <div class="barras" aria-hidden="true">
+          <i style="height:34%"></i><i style="height:44%"></i><i style="height:40%"></i><i style="height:56%"></i>
+          <i style="height:66%"></i><i style="height:80%"></i><i style="height:94%"></i><i style="height:88%"></i>
+          <i style="height:72%"></i><i style="height:60%"></i><i style="height:50%"></i><i style="height:100%"></i>
         </div>
+        <p class="small" style="color:var(--on-deep-muted)">Panel con datos de ejemplo. En tu comunidad verías los tuyos: facturado, cobrado y deuda pendiente de un vistazo.</p>
       </div>
     </article>
 
-    <div class="mcp-grid">
-      <article class="card">
-        <span class="badge">IA sobre tus datos</span>
+    <div class="flujo reveal" aria-label="Cómo fluye el trabajo cada periodo en RegantesPyme">
+      <div><b><i>1</i>Se toman las lecturas</b><p>El lector recorre su sector con la app Android; la aplicación avisa al momento si algo no cuadra.</p></div>
+      <div><b><i>2</i>Se calcula el consumo</b><p>RegantesPyme aplica tu tarifa por tramos y genera los importes automáticamente.</p></div>
+      <div><b><i>3</i>Se factura sin duplicados</b><p>Emisión protegida: aunque dos personas facturen a la vez, no se duplican recibos.</p></div>
+      <div><b><i>4</i>Se remesa al banco</b><p>Genera el fichero Norma 19 y controla devoluciones y morosidad desde el mismo panel.</p></div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <article class="card reveal">
+        <span class="tag tag-teal">IA sobre tus datos</span>
         <h3>DatosPyme MCP</h3>
-        <p class="desc">Pregunta a tu base de datos <strong>en lenguaje natural</strong> y obtén la respuesta al momento: «¿Qué clientes nos deben más?», «¿Qué productos están bajo mínimos?». Se conecta a tu SQL Server en <strong>solo lectura</strong>: consulta, pero nunca modifica tus datos.</p>
-        <div class="tools" aria-label="Consultas disponibles">
-          <code>buscar_cliente</code><code>resumen_ventas</code><code>pedidos_pendientes</code><code>stock_bajo</code><code>clientes_top</code>
-        </div>
-        <ul>
-          <li>Sin cambiar tu programa de gestión actual</li>
-          <li>Acceso controlado: solo las consultas que tú apruebes</li>
-          <li>Ideal para gerencia y comerciales que necesitan respuestas rápidas</li>
-        </ul>
+        <p>Pregunta a tu base de datos en lenguaje natural: «¿Qué clientes nos deben más?» «¿Qué productos están bajo mínimos?» Se conecta a tu SQL Server en <strong>solo lectura</strong>: consulta, pero nunca modifica tus datos.</p>
+        <div><span class="chip">buscar_cliente</span> <span class="chip">resumen_ventas</span> <span class="chip">stock_bajo</span> <span class="chip">clientes_top</span></div>
+        <p style="margin-top:auto"><a href="#contacto" data-interes="DatosPyme MCP (IA sobre mis datos)" style="font-weight:800;color:var(--teal)">Quiero verlo →</a></p>
       </article>
 
-      <article class="card">
-        <span class="badge">IA para tu almacén</span>
+      <article class="card reveal">
+        <span class="tag tag-teal">IA para tu almacén</span>
         <h3>AlmacénPyme MCP</h3>
-        <p class="desc">El mismo asistente, especializado en <strong>logística</strong>: stock por ubicación, lotes y caducidades, pedidos pendientes de preparar y expediciones, preguntando en lenguaje natural.</p>
-        <div class="tools" aria-label="Áreas que cubre">
-          <code>stock por ubicación</code><code>lotes y caducidad</code><code>reserva FEFO</code><code>picking</code><code>expediciones</code>
-        </div>
+        <p>El mismo asistente, especializado en logística: stock por ubicación, lotes y caducidades, pedidos pendientes de preparar y expediciones, preguntando en lenguaje natural.</p>
+        <div><span class="chip">stock por ubicación</span> <span class="chip">lotes y caducidad</span> <span class="chip">reserva FEFO</span> <span class="chip">picking</span></div>
+        <p style="margin-top:auto"><a href="#contacto" data-interes="AlmacénPyme MCP (IA para mi almacén)" style="font-weight:800;color:var(--teal)">Quiero verlo →</a></p>
+      </article>
+
+      <article class="card reveal">
+        <span class="tag">App Android</span>
+        <h3>AgendaPyme</h3>
+        <p>Tu agenda en el móvil, con <strong>avisos definidos por ti</strong>: para cada evento eliges cuántos avisos quieres y con cuánta antelación. Te avisa aunque la app esté cerrada.</p>
         <ul>
-          <li>Recepciones por lote con control de caducidad</li>
-          <li>Preparación de pedidos con criterio FEFO (primero lo que antes caduca)</li>
-          <li>Capa de consultas IA sobre tu sistema actual o gestión completa</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Personal:</strong> sin servidor ni registro, en tu móvil.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Empresa:</strong> agenda compartida con usuarios y roles.</span></li>
         </ul>
+        <p style="margin-top:auto"><a href="#contacto" data-interes="AgendaPyme (agenda personal y de empresa)" style="font-weight:800;color:var(--teal)">Quiero ver AgendaPyme →</a></p>
       </article>
     </div>
 
-    <article class="card agenda-card">
-      <span class="badge">Nuevo · App Android</span>
-      <h3>AgendaPyme</h3>
-      <p class="desc">Tu agenda en el móvil, con <strong>avisos definidos por ti</strong>: para cada evento eliges cuántos avisos quieres y con cuánta antelación —minutos, horas o días antes—. Te avisa con una notificación aunque la app esté cerrada, y puedes posponer el aviso 10 minutos si estás ocupado.</p>
-      <div class="agenda-modes">
-        <div class="agenda-mode">
-          <h4>🙋 Agenda personal</h4>
-          <p>Para tu día a día, sin servidor ni registro: tus eventos se guardan en tu propio móvil. Vista de hoy, calendario mensual y eventos que se repiten cada día, semana o mes.</p>
-        </div>
-        <div class="agenda-mode">
-          <h4>🏢 Agenda de empresa</h4>
-          <p>Para equipos que necesitan compartir agenda: acceso con usuarios y roles contra una API con SQL Server, para que cada persona vea lo que le corresponde y nada quede sin avisar.</p>
-        </div>
-      </div>
-      <div class="tools" aria-label="Características de AgendaPyme">
-        <code>avisos a tu medida</code><code>calendario mensual</code><code>eventos repetidos</code><code>posponer 10 min</code><code>personal y empresa</code>
-      </div>
-      <p><a class="btn btn-deep" href="#contacto" data-interest="AgendaPyme">Quiero ver AgendaPyme →</a></p>
-    </article>
-
-    <div class="chatbox">
+    <div class="demo reveal" style="margin-top:26px">
       <div>
-        <h3>Pruébalo: así responde el asistente</h3>
+        <span class="tag" style="background:rgba(242,168,29,.18);color:#ffd98a">Pruébalo aquí</span>
+        <h3>Así responde el asistente sobre tus datos</h3>
         <p>Pulsa una pregunta y mira cómo contestaría DatosPyme sobre la base de datos de tu empresa. Sin informes eternos ni esperar a que alguien te prepare un Excel.</p>
-        <div class="chat-qs" role="group" aria-label="Preguntas de ejemplo">
-          <button type="button" data-q="0" aria-pressed="true">¿Quiénes son mis mejores clientes este trimestre?</button>
-          <button type="button" data-q="1" aria-pressed="false">¿Qué productos están bajo mínimos?</button>
-          <button type="button" data-q="2" aria-pressed="false">¿Qué pedidos tengo pendientes de servir?</button>
-          <button type="button" data-q="3" aria-pressed="false">¿Cómo van las ventas este mes?</button>
+        <div class="preguntas" role="group" aria-label="Preguntas de ejemplo para el asistente">
+          <button type="button" data-demo="clientes" aria-pressed="true">¿Quiénes son mis mejores clientes este trimestre?</button>
+          <button type="button" data-demo="stock" aria-pressed="false">¿Qué productos están bajo mínimos?</button>
+          <button type="button" data-demo="pedidos" aria-pressed="false">¿Qué pedidos tengo pendientes de servir?</button>
+          <button type="button" data-demo="impagos" aria-pressed="false">¿Quién me debe más de 30 días?</button>
         </div>
       </div>
-      <div>
-        <div class="chat-win" id="chatWin" aria-live="polite"></div>
-        <p class="chat-note">Ejemplo ilustrativo con datos ficticios. En tu empresa respondería con tus datos reales, en solo lectura.</p>
+      <div class="chat" aria-live="polite">
+        <div class="burbuja yo" id="demo-pregunta">¿Quiénes son mis mejores clientes este trimestre?</div>
+        <div class="burbuja ia" id="demo-respuesta"><b>Distribuciones Levante</b> lidera con 18.420 € en 26 pedidos, seguido de <b>Hostelería del Segura</b> con 14.975 €. Entre los 5 primeros suman el 41 % de las ventas del trimestre.</div>
+        <p class="pie">Ejemplo ilustrativo con datos ficticios. En tu empresa respondería con tus datos reales, en solo lectura y con registro de cada consulta.</p>
       </div>
     </div>
+
+    <p class="nota-orientativa reveal"><strong>Y una web que se actualiza sola:</strong> VedrunaFS recoge resultados y clasificación de fútbol sala y se republica automáticamente cada 6 horas, citando la fuente. Es el mismo patrón que puede mantener frescos tu catálogo, tus precios o tus resultados sin que nadie los toque.</p>
   </div>
 </section>
 
-<!-- ============ SERVICIOS ============ -->
-<section id="servicios" style="background:var(--surface);border-block:1px solid var(--line)">
+<!-- ================= SOBRE MÍ ================= -->
+<section class="section" id="sobre-mi" aria-labelledby="sobre-titulo" style="background:var(--surface);border-block:1px solid var(--line)">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Servicios y soporte</span>
-      <h2>Ayuda a tu empresa con C# y SQL Server</h2>
-      <p>Tanto si necesitas un programa nuevo como si el que tienes falla, se ha quedado corto o nadie lo mantiene: te ayudo a ponerlo en marcha y a que siga creciendo, con trato directo con quien programa.</p>
+    <div class="section-head reveal">
+      <span class="eyebrow">Sobre mí</span>
+      <h2 id="sobre-titulo">Quién está detrás</h2>
+      <p>No soy una agencia ni un comercial: soy quien programa, implanta y te atiende después. Esa es la diferencia cuando algo falla un lunes a las 8 de la mañana.</p>
     </div>
-    <div class="support-callout">
-      <div>
-        <h3>¿Tu programa actual te está dando problemas?</h3>
-        <p>No hace falta empezar de cero ni cambiar todo tu sistema. Reviso tu aplicación en C# y tu base de datos SQL Server, te digo con claridad qué está pasando y te propongo la solución con precio cerrado antes de tocar nada.</p>
-        <a class="btn btn-primary" href="#contacto" data-interest="Soporte y corrección de errores">Solicitar una revisión →</a>
-      </div>
-      <ul class="symptoms">
-        <li>Errores que se repiten y bloquean la facturación, el almacén o el trabajo diario</li>
-        <li>Funciones que echas en falta: informes, pantallas o procesos que hoy haces a mano</li>
-        <li>Consultas e informes lentos, o datos que no cuadran entre pantallas</li>
-        <li>Un programa sin mantenimiento porque quien lo hizo ya no está</li>
-      </ul>
-    </div>
-    <div class="svc">
-      <div class="svc-item"><span class="num">01</span><div><h3>Programas a medida en C# y SQL Server</h3><p>Aplicaciones de escritorio, web y Android para tu proceso concreto: facturación, almacén, producción, partes de trabajo… Lo que tu empresa hace cada día, automatizado y sin funciones que no necesitas.</p></div></div>
-      <div class="svc-item"><span class="num">02</span><div><h3>Mejoras y nuevas funcionalidades</h3><p>¿Tu programa funciona, pero le falta algo? Añado módulos, informes, pantallas y automatizaciones sobre tu aplicación actual en C#/.NET, sin obligarte a cambiar de sistema ni a reaprenderlo todo.</p></div></div>
-      <div class="svc-item"><span class="num">03</span><div><h3>Corrección de errores y soporte</h3><p>Localizo y corrijo los fallos que te hacen perder tiempo: errores al guardar, cálculos que no cuadran, bloqueos y cierres inesperados. Y me quedo como tu soporte directo para lo que surja después.</p></div></div>
-      <div class="svc-item"><span class="num">04</span><div><h3>Modernización de tu programa actual</h3><p>¿Tu aplicación de siempre va lenta, nadie la mantiene o no funciona en el móvil? La migro a tecnología actual conservando tus datos y tu forma de trabajar.</p></div></div>
-      <div class="svc-item"><span class="num">05</span><div><h3>APIs e integraciones</h3><p>Conecto tus sistemas entre sí y con terceros: tienda online, banco, transportistas, contabilidad o la app de tus comerciales. Una sola fuente de datos, sin copiar y pegar.</p></div></div>
-      <div class="svc-item"><span class="num">06</span><div><h3>Bases de datos SQL Server</h3><p>Diseño, optimización y consultas que vuelan. Si tus informes tardan minutos o la base de datos se bloquea cuando más la necesitas, probablemente tiene arreglo sin cambiar de servidor.</p></div></div>
-      <div class="svc-item"><span class="num">07</span><div><h3>IA aplicada a tu empresa</h3><p>Asistentes que consultan tus datos en lenguaje natural (tecnología MCP), con acceso de solo lectura y control total de qué pueden ver. IA útil, no un juguete.</p></div></div>
-      <div class="svc-item"><span class="num">08</span><div><h3>Implantación y formación</h3><p>No te dejo solo con el programa: instalación, migración de tus datos actuales y formación práctica para tu equipo, con ayuda integrada en la propia aplicación.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CÓMO TRABAJO ============ -->
-<section id="como-trabajo">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Cómo trabajo</span>
-      <h2>Cuatro pasos, sin sorpresas</h2>
-      <p>Precio cerrado antes de empezar y entregas que puedes probar. Así de simple.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Escucho tu problema</h3><p>Una llamada o visita sin compromiso para entender cómo trabajas hoy y qué te está costando tiempo o dinero.</p></div>
-      <div class="step"><span class="n">2</span><h3>Propuesta clara</h3><p>Qué se va a hacer, cuánto cuesta y en qué plazo. Sin letra pequeña: si un producto mío ya resuelve tu caso, te lo digo.</p></div>
-      <div class="step"><span class="n">3</span><h3>Desarrollo con entregas</h3><p>Ves avances reales y pruebas cada parte. Nada de esperar meses para descubrir que no era lo que querías.</p></div>
-      <div class="step"><span class="n">4</span><h3>Implantación y soporte</h3><p>Instalación, formación de tu equipo y soporte directo conmigo cuando lo necesites. Sin tickets eternos.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SOBRE MÍ ============ -->
-<section id="sobre-mi" style="background:var(--surface);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Sobre mí</span>
-      <h2>Quién está detrás</h2>
-    </div>
-    <div class="about">
-      <div class="about-card">
-        <div class="initials" aria-hidden="true">ML</div>
-        <h3>Manuel Leva</h3>
-        <p>Programador sénior .NET en Puente Tocinos (Murcia). Más de 20 años construyendo software de gestión para empresas reales: tiendas, flotas, contabilidad y ahora comunidades de regantes y asistentes de IA.</p>
-        <div class="about-stats">
-          <div><b>+20</b><span>Años de experiencia</span></div>
-          <div><b>C# · SQL</b><span>Especialidad</span></div>
-          <div><b>Murcia</b><span>Base y soporte</span></div>
+    <div class="sobre">
+      <div class="tarjeta-yo reveal">
+        <div class="iniciales" aria-hidden="true">ML</div>
+        <div>
+          <h3>Manuel Antonio Leva Jumilla</h3>
+          <p>Programador sénior .NET en Puente Tocinos (Murcia). Más de 20 años construyendo software de gestión para empresas reales: tiendas y distribución, almacén y logística, contabilidad, flotas… y ahora automatizaciones, comunidades de regantes y asistentes de IA sobre datos empresariales.</p>
+        </div>
+        <div class="cifras">
+          <div><b>+20</b><span>años de experiencia</span></div>
+          <div><b>C# · SQL</b><span>especialidad</span></div>
+          <div><b>Murcia</b><span>base y soporte</span></div>
         </div>
       </div>
-      <div class="timeline">
-        <div class="tl"><span class="when">Experiencia</span><div><b>Software de gestión para empresas</b><p>Más de 20 años desarrollando aplicaciones que se usan a diario en entornos reales: gestión comercial, contabilidad, almacén y logística.</p></div></div>
-        <div class="tl"><span class="when">Especialidad</span><div><b>C#/.NET, SQL Server y APIs</b><p>Aplicaciones de escritorio, web y Android conectadas a bases de datos sólidas, pensadas para durar y crecer con tu empresa.</p></div></div>
-        <div class="tl"><span class="when">Ahora</span><div><b>Productos propios con IA</b><p>RegantesPyme, AgendaPyme, DatosPyme MCP y AlmacénPyme MCP: software propio en .NET 10, con apps Android y asistentes de IA sobre datos empresariales.</p></div></div>
+      <div class="grid-2" style="align-content:start">
+        <article class="card reveal">
+          <span class="tag tag-teal">Experiencia</span>
+          <h3>Software de gestión que se usa a diario</h3>
+          <p>Aplicaciones que facturan, mueven stock y cobran en entornos reales. Sé dónde están los datos de una pyme y qué significan: por eso mis automatizaciones encajan con tu forma de trabajar.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag tag-teal">Especialidad</span>
+          <h3>C#/.NET, SQL Server y APIs</h3>
+          <p>Aplicaciones de escritorio, web y Android conectadas a bases de datos sólidas, con transacciones, auditoría y pruebas. Pensadas para durar y crecer con tu empresa.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Ahora</span>
+          <h3>Automatización e IA útil</h3>
+          <p>RegantesPyme, AgendaPyme, DatosPyme MCP y AlmacénPyme MCP: productos propios en .NET 10 con apps Android y asistentes que consultan tus datos con control total de qué pueden ver.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Forma de trabajar</span>
+          <h3>Sin humo y con precio cerrado</h3>
+          <p>Primero escucho, después propongo con precio y plazo por escrito, y entrego por partes que puedes probar. Si un producto mío ya resuelve tu caso, te lo digo; si no te conviene, también.</p>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="faq">
+<!-- ================= FAQ ================= -->
+<section class="section" id="preguntas" aria-labelledby="faq-titulo">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Preguntas frecuentes</span>
-      <h2>Lo que suelen preguntarme</h2>
+    <div class="section-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 id="faq-titulo">Lo que suelen preguntarme</h2>
     </div>
     <div class="faq">
-      <details>
+      <details class="reveal">
+        <summary>¿En qué consiste la auditoría gratuita?</summary>
+        <p>En 30 minutos de conversación guiada revisamos qué tareas repetitivas te quitan más horas cada día, semana y mes. Sales con una lista de 3 candidatos ordenados por ahorro estimado, aunque no sigamos trabajando juntos. Es una sesión, sin compromiso y sin desarrollar nada: sirve para decidir con datos, no con promesas.</p>
+      </details>
+      <details class="reveal">
+        <summary>Ya tengo un programa de gestión. ¿Tengo que cambiarlo?</summary>
+        <p>No. Las automatizaciones y los asistentes de IA trabajan sobre tu programa actual, leyendo tus datos en solo lectura cuando toca. Si tu programa se ha quedado corto, hablamos de mejorarlo o modernizarlo conservando tus datos y tu forma de trabajar.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Cuánto cuesta automatizar una tarea?</summary>
+        <p>Depende de la tarea y de dónde estén tus datos. Por eso el primer paso es la auditoría gratuita y el segundo un piloto con precio cerrado por escrito antes de empezar, con medición de horas antes y después. Los precios de esta página son «desde» orientativos, sin IVA, y se confirman según alcance.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿La automatización puede enviar correos o cobrar sin que yo lo vea?</summary>
+        <p>No en lo que tiene consecuencias. Los envíos delicados —avisos de impago, facturas, pedidos a proveedor— se preparan como borrador y los apruebas tú. Lo inocuo, como informes internos y avisos, sí puede ir solo. Todo queda registrado: qué hizo el sistema, cuándo y con qué datos.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Mis datos están seguros con la IA?</summary>
+        <p>Sí: el asistente solo puede ejecutar las consultas que aprobemos juntos y siempre en solo lectura, con un usuario de base de datos sin permisos de escritura. No puede modificar ni borrar nada, y cada consulta queda registrada. Tú decides qué información es visible y para quién.</p>
+      </details>
+      <details class="reveal">
         <summary>¿Puedes corregir errores de un programa que no hiciste tú?</summary>
         <p>Sí, es una parte habitual de mi trabajo. Primero reviso el código en C# y la base de datos SQL Server para entender cómo está hecho y dónde está el fallo; después te digo qué hay que corregir, cuánto cuesta y en qué plazo, antes de tocar nada. Si el programa no tiene arreglo razonable, también te lo digo y vemos alternativas.</p>
       </details>
-      <details>
-        <summary>¿Puedes añadir funcionalidades a mi programa actual?</summary>
-        <p>Claro: nuevos informes, pantallas, módulos o automatizaciones sobre la aplicación que ya usa tu equipo, para que no tengáis que cambiar de sistema ni reaprender vuestra forma de trabajar. Empezamos por lo que más tiempo te ahorre y crecemos por partes, con entregas que puedes probar.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto cuesta?</summary>
-        <p>Depende de lo que necesites: implantar un producto ya construido (como RegantesPyme) no cuesta lo mismo que un desarrollo a medida. En la primera llamada te doy una horquilla honesta y, antes de empezar, un precio cerrado por escrito. Sin sorpresas después.</p>
-      </details>
-      <details>
-        <summary>Ya tengo un programa de gestión. ¿Tengo que cambiarlo?</summary>
-        <p>No necesariamente. DatosPyme MCP y AlmacénPyme MCP se conectan a tu base de datos actual en modo solo lectura y te dan el asistente de IA sin tocar tu sistema. Y si tu programa se ha quedado corto, hablamos de modernizarlo conservando tus datos.</p>
-      </details>
-      <details>
-        <summary>¿Mis datos están seguros con la IA?</summary>
-        <p>Sí: el asistente solo puede ejecutar las consultas que aprobemos juntos y siempre en solo lectura —no puede modificar ni borrar nada—. Tú decides qué información es visible y para quién.</p>
-      </details>
-      <details>
-        <summary>¿Trabajas solo en Murcia?</summary>
-        <p>Mi base está en Puente Tocinos (Murcia) y me desplazo por la Región y el levante para implantaciones y formación. El desarrollo y el soporte diario los hago en remoto para empresas de toda España.</p>
-      </details>
-      <details>
-        <summary>¿Y si necesito cambios después?</summary>
-        <p>El software crece con tu empresa: puedo añadir módulos, informes o integraciones cuando los necesites, y tienes soporte directo conmigo, que soy quien lo ha programado.</p>
-      </details>
-      <details>
-        <summary>¿AgendaPyme es para uso personal o para empresas?</summary>
-        <p>Para los dos. En modo personal funciona en tu móvil sin servidor ni registro, con tus eventos guardados en el propio teléfono. En modo empresa, el equipo comparte agenda con acceso por usuarios y roles contra una API con SQL Server. En ambos casos defines tú los avisos de cada evento, con la antelación que quieras.</p>
-      </details>
-      <details>
+      <details class="reveal">
         <summary>¿Puedo ver RegantesPyme funcionando antes de decidir?</summary>
         <p>Claro. Te enseño una demo con datos de ejemplo —escritorio y app Android— y resolvemos tus dudas sobre tarifas, remesas y migración de tus datos actuales. Sin compromiso.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿AgendaPyme es para uso personal o para empresas?</summary>
+        <p>Para los dos. En modo personal funciona en tu móvil sin servidor ni registro. En modo empresa, el equipo comparte agenda con acceso por usuarios y roles contra una API con SQL Server. En ambos casos defines tú los avisos de cada evento, con la antelación que quieras.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Trabajas solo en Murcia?</summary>
+        <p>Mi base está en Puente Tocinos (Murcia) y me desplazo por la Región y el levante para implantaciones y formación. El desarrollo, las automatizaciones y el soporte diario los hago en remoto para empresas de toda España.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Y si necesito cambios después?</summary>
+        <p>El software crece con tu empresa: puedo añadir módulos, informes, integraciones o nuevas automatizaciones cuando los necesites, y tienes soporte directo conmigo, que soy quien lo ha programado. Para eso está el mantenimiento mensual.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACTO ============ -->
-<section id="contacto" style="padding-top:8px">
+<!-- ================= CONTACTO ================= -->
+<section class="section" id="contacto" aria-labelledby="contacto-titulo" style="padding-top:20px">
   <div class="wrap">
-    <div class="contact">
+    <div class="contacto reveal">
       <div>
-        <h2>Cuéntame qué necesitas</h2>
-        <p class="lead">Una llamada de 15 minutos basta para saber si puedo ayudarte y cuánto costaría. Sin compromiso y sin comerciales: hablas directamente conmigo.</p>
-        <div class="contact-ways">
-          <a class="way" href="tel:+34649903761"><span aria-hidden="true">📞</span><span><small>Teléfono y WhatsApp</small><b>649 90 37 61</b></span></a>
-          <a class="way" href="mailto:mlevajumilla@gmail.com"><span aria-hidden="true">✉️</span><span><small>Correo electrónico</small><b>mlevajumilla@gmail.com</b></span></a>
-          <div class="way"><span aria-hidden="true">📍</span><span><small>Base</small><b>Puente Tocinos, Murcia · Remoto en toda España</b></span></div>
+        <span class="eyebrow" style="color:#ffd98a">Contacto directo</span>
+        <h2 id="contacto-titulo">Pide tu auditoría gratuita</h2>
+        <p class="intro">Una llamada de 30 minutos basta para saber qué tareas te quitan horas, cuáles se pueden automatizar y cuánto costaría. Sin compromiso y sin comerciales: hablas directamente conmigo.</p>
+        <div class="datos-contacto">
+          <a class="dato" href="tel:+34649903761">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#231600" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <span><small>Teléfono y WhatsApp</small><b>649 90 37 61</b></span>
+          </a>
+          <a class="dato" href="mailto:mlevajumilla@gmail.com?subject=Auditor%C3%ADa%20gratuita%20de%20tareas%20repetitivas">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#231600" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="#231600" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <span><small>Correo electrónico</small><b>mlevajumilla@gmail.com</b></span>
+          </a>
+          <div class="dato">
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="#231600" stroke-width="2"/><circle cx="12" cy="10" r="2.6" stroke="#231600" stroke-width="2"/></svg></span>
+            <span><small>Base</small><b>Puente Tocinos, Murcia · Remoto en toda España</b></span>
+          </div>
         </div>
       </div>
-      <form id="contactForm">
-        <label>Tu nombre
-          <input name="nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="name">
-        </label>
-        <label>Empresa o comunidad
-          <input name="empresa" type="text" placeholder="Nombre de tu empresa o comunidad de regantes" autocomplete="organization">
-        </label>
-        <label>Me interesa
-          <select name="interes" id="interestSelect">
+
+      <form id="form-contacto" novalidate>
+        <h3>Cuéntame qué necesitas</h3>
+        <p class="sub">Rellena esto y se abrirá tu correo o WhatsApp con el mensaje ya redactado. No se guarda ningún dato en esta página.</p>
+        <div class="dos-columnas">
+          <div class="campo">
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?">
+          </div>
+          <div class="campo">
+            <label for="f-empresa">Empresa o comunidad</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="f-interes">Me interesa</label>
+          <select id="f-interes" name="interes">
+            <option selected>Auditoría gratuita de tareas repetitivas</option>
+            <option>Automatización: informe diario</option>
+            <option>Automatización: avisos de impagos y vencimientos</option>
+            <option>Automatización: stock bajo y pedidos pendientes</option>
             <option>RegantesPyme (comunidades de regantes)</option>
             <option>DatosPyme MCP (IA sobre mis datos)</option>
             <option>AlmacénPyme MCP (IA para mi almacén)</option>
             <option>AgendaPyme (agenda personal y de empresa)</option>
+            <option>Mantenimiento mensual .NET/SQL</option>
+            <option>Auditoría técnica de mi programa</option>
             <option>Programa a medida en C# y SQL Server</option>
             <option>Mejoras y nuevas funcionalidades</option>
             <option>Soporte y corrección de errores</option>
-            <option>Modernizar mi programa actual</option>
+            <option>Mentoría .NET/SQL</option>
             <option>Otra cosa</option>
           </select>
-        </label>
-        <label>Mensaje
-          <textarea name="mensaje" placeholder="Cuéntame brevemente qué necesitas…"></textarea>
-        </label>
-        <div class="form-btns">
-          <button type="button" class="btn btn-primary" id="sendMail">Enviar por correo</button>
-          <button type="button" class="btn btn-wa" id="sendWa">Enviar por WhatsApp</button>
         </div>
-        <p class="form-note">Al pulsar se abre tu correo o WhatsApp con el mensaje ya redactado. No se guarda ningún dato en esta página.</p>
+        <div class="campo">
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" name="mensaje" placeholder="Por ejemplo: cada mañana tardamos media hora en preparar el informe de ventas y los pedidos pendientes…"></textarea>
+        </div>
+        <div class="form-botones">
+          <button class="btn btn-deep" type="submit" data-canal="correo">Enviar por correo</button>
+          <button class="btn btn-amber" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button>
+        </div>
+        <p class="form-nota">Al pulsar se abre tu correo o WhatsApp con el mensaje ya redactado para que lo revises antes de enviarlo.</p>
       </form>
     </div>
   </div>
@@ -597,82 +941,113 @@ footer a{font-weight:600}
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span><strong>Manuel Leva</strong> · Software para pymes — Puente Tocinos (Murcia)</span>
-    <span><a href="#productos">Productos</a> · <a href="#servicios">Ayuda a empresas</a> · <a href="#contacto">Contacto</a></span>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">Manuel Antonio Leva Jumilla</strong> · Automatización y software para pymes — Puente Tocinos (Murcia)</p>
+    <nav aria-label="Enlaces del pie">
+      <a href="#automatizaciones">Automatizaciones</a> ·
+      <a href="#servicios">Servicios</a> ·
+      <a href="#productos">Productos</a> ·
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/34649903761?text=Hola%20Manuel%2C%20quiero%20la%20auditor%C3%ADa%20gratuita%20de%20tareas%20repetitivas" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Manuel Leva">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  <span>Auditoría gratuita</span>
+</a>
 
 <script>
 (function(){
   "use strict";
 
-  /* ---- Demo del asistente IA ---- */
-  var QA = [
-    { q:"¿Quiénes son mis mejores clientes este trimestre?",
-      a:"Tus 3 mejores clientes del trimestre son <b>Distribuciones Vega</b> (48.210 €), <b>Comercial Huerta</b> (39.875 €) y <b>Almacenes Sur</b> (31.540 €). Entre los tres suman el 34 % de tus ventas. Vega ha crecido un 18 % respecto al trimestre anterior." },
-    { q:"¿Qué productos están bajo mínimos?",
-      a:"Hay <b>7 productos</b> por debajo del stock mínimo. Los más urgentes: <b>Envase 5 L</b> (quedan 42, mínimo 200) y <b>Film paletizar</b> (18 rollos, mínimo 60). ¿Quieres que te prepare la lista completa para pedir?" },
-    { q:"¿Qué pedidos tengo pendientes de servir?",
-      a:"Tienes <b>14 pedidos pendientes</b> por un total de 27.930 €. Tres llevan más de 5 días esperando y uno, el de <b>Comercial Huerta</b>, está bloqueado por falta de stock de un artículo." },
-    { q:"¿Cómo van las ventas este mes?",
-      a:"Llevas <b>112.460 €</b> facturados, un <b>9 % más</b> que el mismo periodo del mes pasado. El mejor día fue el martes 4, con 9.820 €. A este ritmo cerrarás el mes en torno a 168.000 €." }
-  ];
-  var win = document.getElementById("chatWin");
-  var buttons = document.querySelectorAll(".chat-qs button");
-  var timer = null;
-
-  function show(i){
-    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.q == i ? "true" : "false"); });
-    win.innerHTML = "";
-    var u = document.createElement("div");
-    u.className = "msg user"; u.textContent = QA[i].q;
-    win.appendChild(u);
-    var bot = document.createElement("div");
-    bot.className = "msg bot"; bot.textContent = "Consultando tus datos…";
-    win.appendChild(bot);
-    clearTimeout(timer);
-    timer = setTimeout(function(){ bot.innerHTML = QA[i].a; }, 650);
+  /* Aparición suave al hacer scroll */
+  var reducida = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var elementos = document.querySelectorAll(".reveal");
+  if (reducida || !("IntersectionObserver" in window)) {
+    elementos.forEach(function(el){ el.classList.add("visible"); });
+  } else {
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    elementos.forEach(function(el){ obs.observe(el); });
   }
-  buttons.forEach(function(b){
-    b.addEventListener("click", function(){ show(parseInt(b.dataset.q, 10)); });
-  });
-  show(0);
 
-  /* ---- Enlace "Quiero ver RegantesPyme" preselecciona el interés ---- */
-  var select = document.getElementById("interestSelect");
-  document.querySelectorAll("[data-interest]").forEach(function(a){
-    a.addEventListener("click", function(){
-      for (var i = 0; i < select.options.length; i++){
-        if (select.options[i].text.indexOf(a.dataset.interest) === 0) select.selectedIndex = i;
+  /* Demo del asistente */
+  var respuestas = {
+    clientes: {
+      pregunta: "¿Quiénes son mis mejores clientes este trimestre?",
+      respuesta: "<b>Distribuciones Levante</b> lidera con 18.420 € en 26 pedidos, seguido de <b>Hostelería del Segura</b> con 14.975 €. Entre los 5 primeros suman el 41 % de las ventas del trimestre."
+    },
+    stock: {
+      pregunta: "¿Qué productos están bajo mínimos?",
+      respuesta: "Hay <b>7 referencias</b> bajo mínimo. Las más urgentes: <b>aceite de oliva 5 L</b> (quedan 6, mínimo 24) y <b>café en grano 1 kg</b> (quedan 9, mínimo 30). Te he preparado la propuesta de pedido para que la confirmes."
+    },
+    pedidos: {
+      pregunta: "¿Qué pedidos tengo pendientes de servir?",
+      respuesta: "Tienes <b>11 pedidos pendientes</b> por 6.310 €. Tres llevan más de 2 días esperando: el más antiguo es el de <b>Bar La Huerta</b>, del lunes, por 842 €."
+    },
+    impagos: {
+      pregunta: "¿Quién me debe más de 30 días?",
+      respuesta: "<b>5 clientes</b> suman <b>2.940 €</b> vencidos hace más de 30 días. El mayor es <b>Restaurante El Patio</b>, con 1.180 € en 2 facturas. Los avisos están en borrador, listos para tu aprobación."
+    }
+  };
+  var preguntaEl = document.getElementById("demo-pregunta");
+  var respuestaEl = document.getElementById("demo-respuesta");
+  document.querySelectorAll("[data-demo]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var datos = respuestas[btn.getAttribute("data-demo")];
+      if (!datos) return;
+      document.querySelectorAll("[data-demo]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      preguntaEl.textContent = datos.pregunta;
+      respuestaEl.innerHTML = datos.respuesta;
+    });
+  });
+
+  /* Enlaces que preseleccionan el interés en el formulario */
+  var selectInteres = document.getElementById("f-interes");
+  document.querySelectorAll("[data-interes]").forEach(function(enlace){
+    enlace.addEventListener("click", function(){
+      var valor = enlace.getAttribute("data-interes");
+      for (var i = 0; i < selectInteres.options.length; i++) {
+        if (selectInteres.options[i].text === valor) { selectInteres.selectedIndex = i; break; }
       }
     });
   });
 
-  /* ---- Formulario: abre correo o WhatsApp con el mensaje redactado ---- */
-  function buildMessage(){
-    var f = document.getElementById("contactForm");
-    var nombre = f.nombre.value.trim();
-    var empresa = f.empresa.value.trim();
-    var interes = f.interes.value;
-    var mensaje = f.mensaje.value.trim();
-    var lines = ["Hola Manuel,"];
-    lines.push("");
-    lines.push("Me interesa: " + interes + ".");
-    if (mensaje) lines.push(mensaje);
-    lines.push("");
-    if (nombre) lines.push(nombre + (empresa ? " (" + empresa + ")" : ""));
-    else if (empresa) lines.push(empresa);
-    return { subject: "Consulta web: " + interes, body: lines.join("\n") };
-  }
-  document.getElementById("sendMail").addEventListener("click", function(){
-    var m = buildMessage();
-    window.location.href = "mailto:mlevajumilla@gmail.com?subject=" +
-      encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+  /* Formulario: abre correo o WhatsApp con el mensaje redactado */
+  var form = document.getElementById("form-contacto");
+  var canal = "correo";
+  form.querySelectorAll("[data-canal]").forEach(function(btn){
+    btn.addEventListener("click", function(){ canal = btn.getAttribute("data-canal"); });
   });
-  document.getElementById("sendWa").addEventListener("click", function(){
-    var m = buildMessage();
-    window.open("https://wa.me/34649903761?text=" + encodeURIComponent(m.body), "_blank", "noopener");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = document.getElementById("f-nombre").value.trim();
+    var empresa = document.getElementById("f-empresa").value.trim();
+    var interes = selectInteres.value;
+    var mensaje = document.getElementById("f-mensaje").value.trim();
+
+    var lineas = ["Hola Manuel,"];
+    lineas.push("");
+    lineas.push("Me interesa: " + interes + ".");
+    if (mensaje) { lineas.push(""); lineas.push(mensaje); }
+    lineas.push("");
+    if (nombre) lineas.push(nombre);
+    if (empresa) lineas.push(empresa);
+    var cuerpo = lineas.join("\n");
+    var asunto = interes;
+
+    if (canal === "whatsapp") {
+      window.open("https://wa.me/34649903761?text=" + encodeURIComponent(cuerpo), "_blank", "noopener");
+    } else {
+      window.location.href = "mailto:mlevajumilla@gmail.com?subject=" +
+        encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+    }
   });
 })();
 </script>
