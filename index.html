@@ -353,6 +353,41 @@ footer a{font-weight:650}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ===== NAVIDAD (campaña temporal: borrar este bloque CSS tras Navidad) ===== */
+.xmas-band{background:linear-gradient(90deg,#6d1420,#0a423d 52%,#6d1420);color:#fff8ec;
+  padding:13px 20px;text-align:center}
+.xmas-band .xmas-in{max-width:1160px;margin:0 auto;display:flex;gap:10px 18px;
+  align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:.99rem}
+.xmas-band svg{flex:none}
+.xmas-band .xmas-cta{background:var(--amber);color:#231600;text-decoration:none;font-weight:850;
+  padding:7px 16px;border-radius:999px;font-size:.93rem;white-space:nowrap}
+.xmas-band .xmas-cta:hover{background:#ffb733}
+.xmas-garland{position:absolute;top:0;left:0;right:0;height:30px;z-index:2;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12px 15px,#ff5a5f 5px,rgba(255,90,95,.38) 9px,transparent 14px),
+    radial-gradient(circle at 36px 20px,#f2a81d 5px,rgba(242,168,29,.38) 9px,transparent 14px),
+    radial-gradient(circle at 60px 15px,#35c26e 5px,rgba(53,194,110,.38) 9px,transparent 14px),
+    radial-gradient(circle at 84px 20px,#ffd98a 5px,rgba(255,217,138,.4) 9px,transparent 14px),
+    linear-gradient(180deg,rgba(255,255,255,.28) 0 2px,transparent 2px);
+  background-size:96px 30px,96px 30px,96px 30px,96px 30px,100% 30px;
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,no-repeat;
+  animation:xmas-twinkle 2.6s ease-in-out infinite alternate}
+@keyframes xmas-twinkle{from{filter:brightness(.82)}to{filter:brightness(1.18)}}
+.xmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.xmas-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.65;
+  animation:xmas-fall linear infinite;will-change:transform}
+@keyframes xmas-fall{0%{transform:translate3d(0,-12px,0);opacity:0}
+  8%{opacity:.65}88%{opacity:.55}
+  100%{transform:translate3d(var(--drift,24px),var(--fall,760px),0);opacity:0}}
+.hero-in{z-index:1}
+.sectores span:nth-child(3n+1) i{background:#ff5a5f}
+.sectores span:nth-child(3n+2) i{background:var(--amber)}
+.sectores span:nth-child(3n) i{background:#35c26e}
+.xmas-greeting{color:#a31621;font-weight:800}
+@media (prefers-reduced-motion:reduce){.xmas-snow{display:none}.xmas-garland{animation:none}}
+@media (max-width:560px){.xmas-band{font-size:.94rem}.xmas-band .xmas-cta{width:100%;text-align:center}}
+/* ===== /NAVIDAD ===== */
 </style>
 </head>
 <body>
@@ -379,8 +414,21 @@ footer a{font-weight:650}
 </nav>
 
 <main id="contenido">
+<!-- ===== NAVIDAD (campaña temporal: borrar esta banda tras Navidad) ===== -->
+<div class="xmas-band" role="region" aria-label="Campaña de Navidad">
+  <div class="xmas-in">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h14l-4-6h3L12 2Z" fill="#35c26e"/><path d="M11 16h2v6h-2z" fill="#f2a81d"/><circle cx="12" cy="8" r="1.4" fill="#ff5a5f"/><circle cx="10" cy="12.5" r="1.3" fill="#ffd98a"/><circle cx="14" cy="12.5" r="1.3" fill="#ff5a5f"/></svg>
+    <span>Campaña de Navidad: empieza el año sin tareas repetitivas. Cuéntame qué te quita horas y lo dejamos automatizado.</span>
+    <a class="xmas-cta" href="#contacto">Auditoría gratuita</a>
+  </div>
+</div>
+<!-- ===== /NAVIDAD ===== -->
 <!-- ================= HERO ================= -->
 <header class="hero" id="inicio">
+  <!-- ===== NAVIDAD (temporal: borrar guirnalda y nieve tras Navidad) ===== -->
+  <div class="xmas-garland" aria-hidden="true"></div>
+  <div class="xmas-snow" id="xmas-snow" aria-hidden="true"></div>
+  <!-- ===== /NAVIDAD ===== -->
   <div class="hero-in">
     <div>
       <span class="pill"><span class="dot" aria-hidden="true"></span>Auditoría gratuita de tareas repetitivas · 30 minutos</span>
@@ -984,7 +1032,7 @@ footer a{font-weight:650}
 
 <footer>
   <div class="wrap">
-    <p><strong style="color:var(--ink)">Manuel Antonio Leva Jumilla</strong> · Automatización y software para pymes — Puente Tocinos (Murcia)</p>
+    <p><strong style="color:var(--ink)">Manuel Antonio Leva Jumilla</strong> · Automatización y software para pymes — Puente Tocinos (Murcia)<!-- NAVIDAD (temporal) --> <span class="xmas-greeting">· Feliz Navidad</span><!-- /NAVIDAD --></p>
     <nav aria-label="Enlaces del pie">
       <a href="#automatizaciones">Automatizaciones</a> ·
       <a href="#servicios">Servicios</a> ·
@@ -1091,6 +1139,29 @@ footer a{font-weight:650}
         encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
     }
   });
+
+  /* ===== NAVIDAD (temporal: borrar este bloque tras Navidad) ===== */
+  /* Nieve discreta solo en la cabecera; no tapa texto (pointer-events:none)
+     y no se genera si el usuario prefiere movimiento reducido. */
+  (function(){
+    var contenedor = document.getElementById("xmas-snow");
+    if (!contenedor || reducida) return;
+    var alto = contenedor.parentElement.offsetHeight + 30;
+    var copos = window.innerWidth < 560 ? 22 : 38;
+    for (var i = 0; i < copos; i++) {
+      var copo = document.createElement("i");
+      var tam = 3 + Math.random() * 4;
+      copo.style.width = tam + "px";
+      copo.style.height = tam + "px";
+      copo.style.left = (Math.random() * 100) + "%";
+      copo.style.setProperty("--drift", (Math.random() * 70 - 35) + "px");
+      copo.style.setProperty("--fall", alto + "px");
+      copo.style.animationDuration = (9 + Math.random() * 9) + "s";
+      copo.style.animationDelay = (-Math.random() * 14) + "s";
+      contenedor.appendChild(copo);
+    }
+  })();
+  /* ===== /NAVIDAD ===== */
 })();
 </script>
 </body>
