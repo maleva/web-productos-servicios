@@ -218,7 +218,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(245,248,246,.92);
 .banda-cta .btn{margin-left:auto;background:var(--deep);color:var(--on-deep)}
 @media (max-width:760px){.banda-cta{padding:26px}.banda-cta .btn{margin-left:0;width:100%}}
 
-/* ---------- Precios / planes ---------- */
+/* ---------- Servicios / planes ---------- */
 .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;position:relative}
@@ -369,7 +369,7 @@ footer a{font-weight:650}
     <div class="nav-links">
       <a href="#automatizaciones">Automatizaciones</a>
       <a href="#como-trabajo">Cómo trabajo</a>
-      <a href="#servicios">Servicios y precios</a>
+      <a href="#servicios">Servicios</a>
       <a href="#productos">Productos</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#preguntas">Preguntas</a>
@@ -411,10 +411,10 @@ footer a{font-weight:650}
           <span class="hora"><b>Hoy</b><br>antes de abrir</span>
         </div>
         <div class="kpis">
-          <div class="kpi"><div class="k-label">Ventas de ayer</div><div class="k-value">4.286 €</div><div class="k-note">63 pedidos servidos</div></div>
+          <div class="kpi"><div class="k-label">Ventas de ayer</div><div class="k-value">63</div><div class="k-note">pedidos servidos</div></div>
           <div class="kpi warn"><div class="k-label">Pedidos pendientes</div><div class="k-value">11</div><div class="k-note">3 llevan más de 2 días</div></div>
           <div class="kpi warn"><div class="k-label">Stock bajo mínimo</div><div class="k-value">7 refs.</div><div class="k-note">Propuesta de pedido lista</div></div>
-          <div class="kpi alert"><div class="k-label">Facturas vencidas</div><div class="k-value">2.940 €</div><div class="k-note">5 clientes · avisos en borrador</div></div>
+          <div class="kpi alert"><div class="k-label">Facturas vencidas</div><div class="k-value">5</div><div class="k-note">clientes · avisos en borrador</div></div>
         </div>
         <div class="aviso">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#0b7285"/></svg>
@@ -578,7 +578,7 @@ footer a{font-weight:650}
         <span class="tag">Paso 1 · Gratis</span>
         <h3>Auditoría de tareas repetitivas</h3>
         <p>30 minutos de conversación guiada: qué se hace cada día, semana y mes a mano, cuánto tarda y qué pasa si se olvida. Te quedas con la lista de 3 candidatos ordenados por horas ahorradas, aunque no sigamos.</p>
-        <p class="precio">0 € · Sin compromiso</p>
+        <p class="precio">Gratuita · Sin compromiso</p>
       </article>
       <article class="paso reveal">
         <span class="tag">Paso 2 · Piloto</span>
@@ -604,20 +604,20 @@ footer a{font-weight:650}
   </div>
 </section>
 
-<!-- ================= SERVICIOS Y PRECIOS ================= -->
+<!-- ================= SERVICIOS ================= -->
 <section class="section" id="servicios" aria-labelledby="servicios-titulo" style="background:var(--surface);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Servicios y precios orientativos</span>
+      <span class="eyebrow">Servicios para tu empresa</span>
       <h2 id="servicios-titulo">También me hago cargo de tu programa</h2>
-      <p>Si tu aplicación en C# y SQL Server falla, se ha quedado corta o nadie la mantiene, no hace falta cambiarla entera. Estos son los precios de partida; el precio final se cierra por escrito antes de tocar nada.</p>
+      <p>Si tu aplicación en C# y SQL Server falla, se ha quedado corta o nadie la mantiene, no hace falta cambiarla entera. Pídeme presupuesto sin compromiso; el precio final se cierra por escrito antes de tocar nada.</p>
     </div>
 
     <div class="planes">
       <article class="plan reveal">
         <span class="tag tag-teal">Auditoría técnica</span>
         <h3>Revisión de tu programa y tu base de datos</h3>
-        <div><span class="desde">desde</span> <span class="precio">190 €<small>*</small></span></div>
+        <div><span class="precio">Según alcance</span></div>
         <p class="muted">Informe cerrado en pocos días, sin desarrollar nada: estado del código y de SQL Server, copias de seguridad, riesgos y plan de mejora ordenado.</p>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Qué está pasando, explicado sin tecnicismos</li>
@@ -631,10 +631,10 @@ footer a{font-weight:650}
         <span class="ribbon">Lo más pedido</span>
         <span class="tag">Mantenimiento mensual</span>
         <h3>Soporte y mejoras de tu gestión .NET/SQL</h3>
-        <div><span class="desde">desde</span> <span class="precio">299 €<small>/mes*</small></span></div>
+        <div><span class="precio">Según alcance<small> /mes</small></span></div>
         <p class="muted">Bolsa mensual de horas para corrección de errores, mejoras, nuevas funcionalidades y automatizaciones pequeñas, con trato directo con quien programa.</p>
         <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desde 299 €/mes (6 h) · 499 €/mes (10 h)*</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bolsa mensual de 6 o 10 horas, a acordar según alcance</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Alcance escrito: qué entra y qué no</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Informe mensual de lo hecho</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sin tickets eternos: hablas conmigo</li>
@@ -645,7 +645,7 @@ footer a{font-weight:650}
       <article class="plan reveal">
         <span class="tag tag-teal">Mentoría práctica</span>
         <h3>Mentoría .NET y SQL Server en español</h3>
-        <div><span class="desde">desde</span> <span class="precio">25 €<small>/hora*</small></span></div>
+        <div><span class="precio">Según alcance<small> /hora</small></span></div>
         <p class="muted">Para programadores que ya trabajan y quieren dar el salto: SQL Server, APIs, modernizar aplicaciones heredadas y preparar entrevistas técnicas.</p>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sesiones prácticas sobre tu código real</li>
@@ -656,7 +656,7 @@ footer a{font-weight:650}
       </article>
     </div>
 
-    <p class="nota-orientativa">* Precios «desde» orientativos, sin IVA, a confirmar según alcance antes de empezar. Ningún trabajo empieza sin precio cerrado por escrito.</p>
+    <p class="nota-orientativa">Pídeme presupuesto sin compromiso. Ningún trabajo empieza sin precio cerrado por escrito, acordado según alcance antes de empezar.</p>
 
     <div class="grid-3" style="margin-top:26px">
       <article class="card reveal">
@@ -760,7 +760,7 @@ footer a{font-weight:650}
       </div>
       <div class="chat" aria-live="polite">
         <div class="burbuja yo" id="demo-pregunta">¿Quiénes son mis mejores clientes este trimestre?</div>
-        <div class="burbuja ia" id="demo-respuesta"><b>Distribuciones Levante</b> lidera con 18.420 € en 26 pedidos, seguido de <b>Hostelería del Segura</b> con 14.975 €. Entre los 5 primeros suman el 41 % de las ventas del trimestre.</div>
+        <div class="burbuja ia" id="demo-respuesta"><b>Distribuciones Levante</b> lidera con 26 pedidos, seguido de <b>Hostelería del Segura</b>. Entre los 5 primeros suman el 41 % de las ventas del trimestre.</div>
         <p class="pie">Ejemplo ilustrativo con datos ficticios. En tu empresa respondería con tus datos reales, en solo lectura y con registro de cada consulta.</p>
       </div>
     </div>
@@ -834,7 +834,7 @@ footer a{font-weight:650}
       </details>
       <details class="reveal">
         <summary>¿Cuánto cuesta automatizar una tarea?</summary>
-        <p>Depende de la tarea y de dónde estén tus datos. Por eso el primer paso es la auditoría gratuita y el segundo un piloto con precio cerrado por escrito antes de empezar, con medición de horas antes y después. Los precios de esta página son «desde» orientativos, sin IVA, y se confirman según alcance.</p>
+        <p>Depende de la tarea y de dónde estén tus datos. Por eso el primer paso es la auditoría gratuita y el segundo un piloto con precio cerrado por escrito antes de empezar, con medición de horas antes y después. Pídeme presupuesto sin compromiso y te lo cierro según alcance antes de empezar.</p>
       </details>
       <details class="reveal">
         <summary>¿La automatización puede enviar correos o cobrar sin que yo lo vea?</summary>
@@ -979,7 +979,7 @@ footer a{font-weight:650}
   var respuestas = {
     clientes: {
       pregunta: "¿Quiénes son mis mejores clientes este trimestre?",
-      respuesta: "<b>Distribuciones Levante</b> lidera con 18.420 € en 26 pedidos, seguido de <b>Hostelería del Segura</b> con 14.975 €. Entre los 5 primeros suman el 41 % de las ventas del trimestre."
+      respuesta: "<b>Distribuciones Levante</b> lidera con 26 pedidos, seguido de <b>Hostelería del Segura</b>. Entre los 5 primeros suman el 41 % de las ventas del trimestre."
     },
     stock: {
       pregunta: "¿Qué productos están bajo mínimos?",
@@ -987,11 +987,11 @@ footer a{font-weight:650}
     },
     pedidos: {
       pregunta: "¿Qué pedidos tengo pendientes de servir?",
-      respuesta: "Tienes <b>11 pedidos pendientes</b> por 6.310 €. Tres llevan más de 2 días esperando: el más antiguo es el de <b>Bar La Huerta</b>, del lunes, por 842 €."
+      respuesta: "Tienes <b>11 pedidos pendientes</b>. Tres llevan más de 2 días esperando: el más antiguo es el de <b>Bar La Huerta</b>, del lunes."
     },
     impagos: {
       pregunta: "¿Quién me debe más de 30 días?",
-      respuesta: "<b>5 clientes</b> suman <b>2.940 €</b> vencidos hace más de 30 días. El mayor es <b>Restaurante El Patio</b>, con 1.180 € en 2 facturas. Los avisos están en borrador, listos para tu aprobación."
+      respuesta: "<b>5 clientes</b> tienen facturas vencidas hace más de 30 días. El mayor es <b>Restaurante El Patio</b>, con 2 facturas. Los avisos están en borrador, listos para tu aprobación."
     }
   };
   var preguntaEl = document.getElementById("demo-pregunta");
